@@ -1,0 +1,27 @@
+name: Feature request / Sugestão
+description: Propose an improvement or a new feature. / Proponha uma melhoria ou recurso novo.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Problema
+      description: What are you trying to do, and what gets in the way? / O que você quer fazer e o que atrapalha hoje?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / Proposta
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / Alternativas consideradas
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution / Contribuição
+      options:
+        - label: I would like to implement it (after the approach is agreed). / Quero implementar (depois de combinar a abordagem).

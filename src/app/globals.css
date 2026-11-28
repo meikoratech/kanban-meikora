@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-brand-soft: var(--brand-soft);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  /* Vermelho Meikora (o mesmo do icone): botoes principais, item ativo e foco. */
+  --primary: oklch(0.577 0.215 17);
+  --primary-foreground: oklch(0.985 0 0);
+  --brand-soft: oklch(0.577 0.215 17 / 10%);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.577 0.215 17 / 60%);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.577 0.215 17);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.955 0.012 17);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.645 0.215 17);
+  --primary-foreground: oklch(0.985 0 0);
+  --brand-soft: oklch(0.645 0.215 17 / 16%);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.645 0.215 17 / 60%);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.645 0.215 17);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.27 0.012 17);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  input[type="checkbox"], input[type="radio"] {
+    accent-color: var(--primary);
+  }
+  select:focus-visible, textarea:focus-visible {
+    outline: 2px solid color-mix(in oklch, var(--primary) 45%, transparent);
+    outline-offset: 1px;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 30%, transparent);
+  }
+}
+/* Markdown no editor e nos comentarios (src/components/tasks/rich-text.tsx). */
+.rich-text > * + * { margin-top: 0.5em; }
+.rich-text h1 { font-size: 1.25rem; font-weight: 600; }
+.rich-text h2 { font-size: 1.1rem; font-weight: 600; }
+.rich-text h3 { font-size: 1rem; font-weight: 600; }
+.rich-text ul { list-style: disc; padding-left: 1.25rem; }
+.rich-text ol { list-style: decimal; padding-left: 1.25rem; }
+.rich-text ul[data-type="taskList"] { list-style: none; padding-left: 0.25rem; }
+.rich-text ul[data-type="taskList"] li { display: flex; gap: 0.5rem; align-items: flex-start; }
+.rich-text ul[data-type="taskList"] li > label { margin-top: 0.2em; }
+.rich-text ul[data-type="taskList"] li > div { flex: 1; }
+.rich-text a { text-decoration: underline; text-underline-offset: 2px; }
+.rich-text a[href^="mention:"] {
+  pointer-events: none;
+  text-decoration: none;
+  border-radius: 0.25rem;
+  padding: 0 0.2em;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 500;
+}
+.rich-text code { border-radius: 0.25rem; background: var(--muted); padding: 0.1em 0.3em; font-size: 0.85em; }
+.rich-text pre { border-radius: 0.375rem; background: var(--muted); padding: 0.6em 0.8em; overflow-x: auto; }
+.rich-text pre code { background: none; padding: 0; }
+.rich-text blockquote { border-left: 3px solid var(--border); padding-left: 0.75em; color: var(--muted-foreground); }
+.rich-text table { border-collapse: collapse; width: 100%; }
+.rich-text th, .rich-text td { border: 1px solid var(--border); padding: 0.25em 0.5em; text-align: left; }
+.rich-text img { max-width: 100%; height: auto; }
+.rich-text img.rich-image {
+  display: block;
+  max-height: 28rem;
+  margin: 0.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.2);
+  background: var(--muted);
+}
+.rich-text[contenteditable="false"] img.rich-image { cursor: zoom-in; }
+.rich-text img.rich-image.ProseMirror-selectednode { outline: 2px solid var(--primary); outline-offset: 2px; }
+.rich-text img.rich-image[data-loading] { min-height: 6rem; min-width: 10rem; animation: skeleton-shimmer 1.4s linear infinite; }
+.rich-text img.rich-image[data-missing] { min-height: 3rem; min-width: 10rem; opacity: 0.6; }
+.rich-text hr { border-color: var(--border); }
+
+/* Board: entrada dos cards, coluna que recebe o card e a celebracao ao concluir. */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.card-in { animation: card-in 180ms ease-out both; }
+
+@keyframes drop-pulse {
+  0%, 100% { box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--primary) 45%, transparent); }
+  50% { box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--primary) 85%, transparent); }
+}
+.drop-target { animation: drop-pulse 1.2s ease-in-out infinite; }
+
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)); }
+}
+.confetti-piece {
+  position: fixed;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 60;
+  animation: confetti-fall 900ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--muted) 0%, color-mix(in oklch, var(--muted) 60%, var(--background)) 50%, var(--muted) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-in, .drop-target, .skeleton { animation: none; }
+  .confetti-piece { display: none; }
+}
+
+/* Fundo das telas de login: brilho vermelho suave atras do cartao. */
+.auth-backdrop {
+  background:
+    radial-gradient(600px circle at 50% 18%, color-mix(in oklch, var(--primary) 16%, transparent), transparent 70%),
+    radial-gradient(900px circle at 85% 110%, color-mix(in oklch, var(--primary) 8%, transparent), transparent 60%),
+    var(--background);
+}
+
+/* Cartoes das paginas de configuracao (PageSection). */
+.panel {
+  border-radius: calc(var(--radius) * 1.4);
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}

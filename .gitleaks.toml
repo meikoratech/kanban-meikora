@@ -1,0 +1,27 @@
+title = "kanban-meikora"
+
+[extend]
+useDefault = true
+
+# Chave publicavel do Supabase: publica por definicao (vai no bundle do navegador
+# e no wrangler.jsonc). Vale em qualquer arquivo.
+[[allowlists]]
+description = "Chaves publicaveis do Supabase"
+regexes = [
+  '''sb_publishable_[A-Za-z0-9_\-]+''',
+]
+
+# Valores de teste e de exemplo local. So sao ignorados se o valor E o arquivo
+# baterem: um segredo real colocado nesses arquivos continua sendo apontado.
+[[allowlists]]
+description = "Vetores de teste do Standard Webhooks e segredo de exemplo local"
+condition = "AND"
+regexes = [
+  '''whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw''',
+  '''whsec_dGVzdGUt[A-Za-z0-9+/=]+''',
+  '''segredo-local-do-worker-de-email''',
+]
+paths = [
+  '''\.env\.example$''',
+  '''src/.*standard\.test\.ts$''',
+]

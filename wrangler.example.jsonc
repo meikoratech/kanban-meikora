@@ -1,0 +1,40 @@
+// Modelo do wrangler.jsonc para a sua instância. Copie por cima do wrangler.jsonc e troque
+// os marcadores <...>. Passo a passo em docs/self-hosting.md.
+//   <worker-name>              nome do Worker, ex.: my-kanban
+//   <project-ref>              ref do projeto Supabase (Project Settings > General)
+//   <publishable-key>          chave publicável do Supabase (Project Settings > API Keys)
+//   <app-url>                  endereço do Worker, ex.: https://my-kanban.my-account.workers.dev
+//   sender@example.com         em EMAIL_FROM: remetente num domínio verificado no seu provedor de e-mail
+// Os mesmos valores públicos vão no .env.production (modelo em .env.production.example).
+// Nunca ponha segredos aqui: eles vão com `wrangler secret put`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "<worker-name>",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Limite por IP nas rotas publicas: webhooks, hook de e-mail do Auth e formularios de login.
+  // O Supabase limita o login por IP, mas aqui todo pedido sai do IP do Worker.
+  "ratelimits": [
+    { "name": "WEBHOOK_RATE_LIMIT", "namespace_id": "8001", "simple": { "limit": 120, "period": 60 } },
+    { "name": "AUTH_RATE_LIMIT", "namespace_id": "8002", "simple": { "limit": 10, "period": 60 } }
+  ],
+  // Valores publicos. O deploy substitui as variaveis do painel pelas que estao aqui.
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://<project-ref>.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "<publishable-key>",
+    "APP_URL": "<app-url>",
+    "EMAIL_FROM": "Kanban <sender@example.com>"
+  },
+  // Exigido pelo `wrangler preview`. Use outro projeto Supabase aqui se tiver um ambiente de teste.
+  "previews": {
+    "vars": {
+      "NEXT_PUBLIC_SUPABASE_URL": "https://<project-ref>.supabase.co",
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "<publishable-key>",
+      "APP_URL": "<app-url>",
+      "EMAIL_FROM": "Kanban <sender@example.com>"
+    }
+  }
+}

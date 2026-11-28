@@ -1,0 +1,10 @@
+# Who reviews each part. GitHub asks this team for review on every pull request.
+# The team must exist in the organization and have write access to the repository.
+*                       @meikoratech/maintainers
+
+# Database, deploy and CI: changes here affect production.
+/supabase/              @meikoratech/maintainers
+/deploy/                @meikoratech/maintainers
+/.github/               @meikoratech/maintainers
+/wrangler.jsonc         @meikoratech/maintainers
+/LICENSE                @meikoratech/maintainers

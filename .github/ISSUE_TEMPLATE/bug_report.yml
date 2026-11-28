@@ -1,0 +1,40 @@
+name: Bug report / Relato de bug
+description: Something does not work as expected. / Algo não funciona como deveria.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems must not be reported here: see SECURITY.md.
+        Problemas de segurança não entram aqui: veja o SECURITY.md.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Como reproduzir
+      placeholder: |
+        1. Open the board of a project
+        2. Drag a card to ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected / O que era esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened / O que aconteceu
+      description: Error messages, screenshots, logs. / Mensagens de erro, prints, logs.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where / Onde
+      description: Local (npm run dev), cf:preview or self-hosted instance; browser and OS. / Local, cf:preview ou instância própria; navegador e sistema.
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version / Commit ou versão

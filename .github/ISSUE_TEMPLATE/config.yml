@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability / Vulnerabilidade
+    url: https://github.com/meikoratech/kanban-meikora/security/advisories/new
+    about: Report privately, never in a public issue. / Relate em privado, nunca em issue pública.

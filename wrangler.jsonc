@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kanban-meikora",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Limite por IP nas rotas publicas: webhooks, hook de e-mail do Auth e formularios de login.
+  // O Supabase limita o login por IP, mas aqui todo pedido sai do IP do Worker.
+  "ratelimits": [
+    { "name": "WEBHOOK_RATE_LIMIT", "namespace_id": "8001", "simple": { "limit": 120, "period": 60 } },
+    { "name": "AUTH_RATE_LIMIT", "namespace_id": "8002", "simple": { "limit": 10, "period": 60 } }
+  ],
+  // Valores publicos. O deploy substitui as variaveis do painel pelas que estao aqui.
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://uuhsojxyegahaelvewsp.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_XXvaUvFeD5xB-sDtgKAp8A_cMYQQOdm",
+    "APP_URL": "https://kanban-meikora.meikoratechnology.workers.dev",
+    "EMAIL_FROM": "Kanban Meikora <avisos@meikoratechnology.com>"
+  },
+  // Exigido pelo `wrangler preview`. Previews usam o mesmo Supabase: hoje so existe um ambiente.
+  "previews": {
+    "vars": {
+      "NEXT_PUBLIC_SUPABASE_URL": "https://uuhsojxyegahaelvewsp.supabase.co",
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_XXvaUvFeD5xB-sDtgKAp8A_cMYQQOdm",
+      "APP_URL": "https://kanban-meikora.meikoratechnology.workers.dev",
+      "EMAIL_FROM": "Kanban Meikora <avisos@meikoratechnology.com>"
+    }
+  }
+}

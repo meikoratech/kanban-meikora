@@ -1,0 +1,44 @@
+# Configuracao de Auth de producao, partindo do `supabase config pull` do projeto.
+# O supabase/config.toml da raiz tem valores locais: nunca use ele em producao.
+project_id = "kanban-meikora-sp"
+
+[auth]
+enable_signup = false
+minimum_password_length = 10
+additional_redirect_urls = []
+site_url = "https://kanban-meikora.meikoratechnology.workers.dev"
+
+[auth.email]
+otp_expiry = 86400
+enable_confirmations = true
+max_frequency = "1m0s"
+otp_length = 8
+
+[auth.oauth_server]
+allow_dynamic_registration = true
+enabled = true
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[db.pooler]
+default_pool_size = 15
+max_client_conn = 600
+
+[storage.vector]
+enabled = false
+
+# E-mail do Auth (convite e senha) sem SMTP: o Auth chama o Worker, que renderiza e envia
+# pelo MillionSend (src/app/api/auth/send-email). O MillionSend Cloud nao tem relay SMTP.
+# Os templates do Auth nao sao usados em producao: o texto esta em src/server/email/textos.ts.
+# O segredo e o mesmo do `wrangler secret SEND_EMAIL_HOOK_SECRET`
+# (scripts/configurar-auth-producao.sh).
+[auth.hook.send_email]
+enabled = true
+uri = "https://kanban-meikora.meikoratechnology.workers.dev/api/auth/send-email"
+secrets = "env(SEND_EMAIL_HOOK_SECRET)"
+
+# Com o hook, o limite de e-mails do Auth sai de 2 por hora.
+[auth.rate_limit]
+email_sent = 30
