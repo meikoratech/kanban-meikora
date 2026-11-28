@@ -16,6 +16,16 @@ updates:
       # Patch and minor bumps together, so the week brings one pull request.
       npm-minor-patch:
         update-types: [minor, patch]
+    # Wait a few days before proposing a fresh release (security updates skip this).
+    cooldown:
+      default-days: 3
+    # Next.js runs on Cloudflare Workers through OpenNext: a major needs a manual
+    # check with npm run cf:preview (see CLAUDE.md), so it is upgraded by hand.
+    ignore:
+      - dependency-name: next
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@opennextjs/cloudflare"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
