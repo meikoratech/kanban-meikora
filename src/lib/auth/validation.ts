@@ -13,5 +13,13 @@ export function safeNext(value: unknown): string {
   if (typeof value !== "string") return "/";
   // Navegadores tratam "\" como "/", entao "/\site.com" tambem sairia do app.
   if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return "/";
+  // O navegador descarta tab e quebra de linha da URL: "/\t/site.com" viraria "//site.com".
+  if (/[\u0000-\u001f\u007f]/.test(value)) return "/";
+  // Ultima barreira: o caminho resolvido precisa continuar na mesma origem.
+  try {
+    if (new URL(value, "http://x").origin !== "http://x") return "/";
+  } catch {
+    return "/";
+  }
   return value;
 }

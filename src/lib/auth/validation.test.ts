@@ -6,7 +6,21 @@ describe("safeNext", () => {
     expect(safeNext("/settings/members?x=1")).toBe("/settings/members?x=1");
   });
 
-  it.each(["https://site.com", "//site.com", "/\\site.com", "site.com", "", null, undefined, 1])(
+  it.each([
+    "https://site.com",
+    "//site.com",
+    "/\\site.com",
+    "/\t/site.com",
+    "/\n/site.com",
+    "/\r/site.com",
+    "/\u0000/site.com",
+    "/\u007f/site.com",
+    "site.com",
+    "",
+    null,
+    undefined,
+    1,
+  ])(
     "recusa %s",
     (value) => {
       expect(safeNext(value)).toBe("/");

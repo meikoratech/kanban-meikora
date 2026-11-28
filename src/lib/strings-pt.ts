@@ -769,6 +769,10 @@ export const t = {
     actsAs: "Ele vai agir como",
     actsAsSuffix: ", com as mesmas permissões que você tem nos projetos.",
     returnsTo: (uri: string) => `Depois da autorização, você volta para ${uri}`,
+    redirectHost: "O acesso vai para",
+    unknownHostTitle: "Endereço desconhecido",
+    unknownHost:
+      "Este endereço não é do Claude. Qualquer pessoa pode registrar um aplicativo com o nome que quiser: só autorize se você mesmo configurou essa conexão e reconhece o endereço.",
     approve: "Autorizar",
     deny: "Negar",
     missing: "Autorização não informada.",
