@@ -85,6 +85,7 @@ Os segredos do Vault não voltam: rode de novo `scripts/configurar-email-produca
 - Perdeu o celular do MFA: o dono desliga o fator da pessoa no painel do Supabase (Authentication > Users). Não há códigos de recuperação.
 - O limite de taxa do Workers é por local da Cloudflare, aproximado: serve contra abuso, não como contagem exata.
 - O limite de e-mails do Auth (30 por hora) só muda no painel do Supabase, em Authentication > Rate Limits.
+- O pg_net deixa `anon` e `authenticated` executarem `net.http_*` e lerem as tabelas `net.http_request_queue` e `net._http_response`, onde o header `x-webhook-secret` do e-mail passa por um instante. Quem concede é o `supabase_admin`, então o `postgres` das migrations não consegue revogar. É risco aceito (KM-12) só enquanto o schema `net` ficar fora dos schemas expostos da API (`[api].schemas` do `config.toml`): nunca o inclua. O app chama o pg_net só por `app_private.call_email_worker`, que é security definer.
 
 **E-mail**
 
