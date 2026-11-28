@@ -20,6 +20,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: npm do packageManager (o mesmo da Cloudflare e do Dependabot)
+        run: npm install -g "$(node -p 'require("./package.json").packageManager')"
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
@@ -49,6 +51,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: npm do packageManager (o mesmo da Cloudflare e do Dependabot)
+        run: npm install -g "$(node -p 'require("./package.json").packageManager')"
       - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
           version: 2.117.0
