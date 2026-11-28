@@ -26,6 +26,13 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@opennextjs/cloudflare"
         update-types: ["version-update:semver-major"]
+      # @types/node follows the Node major the project runs on (22), not the latest.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # eslint-config-next and the plugins it brings (import, react, jsx-a11y)
+      # declare eslint up to 9: a new eslint major waits for them.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
