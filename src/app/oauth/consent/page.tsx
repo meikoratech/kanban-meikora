@@ -1,5 +1,6 @@
 import { KanbanLogo } from "@/components/app/kanban-logo";
 import { redirect } from "next/navigation";
+import { describeRedirect } from "@/lib/oauth/redirect-host";
 import { t } from "@/lib/strings-pt";
 import { needsSecondFactor, sessionAal, trustOAuthClient, verifiedTotp } from "@/server/services/mfa";
 import { createClient } from "@/server/supabase/server";
@@ -52,6 +53,7 @@ export default async function ConsentPage({
     return <p className="p-8">{strings.invalid}</p>;
   }
   if ("redirect_url" in data) redirect(data.redirect_url);
+  const destination = describeRedirect(data.redirect_uri);
 
   return (
     <main className="auth-backdrop flex min-h-dvh items-center justify-center p-4">
@@ -62,7 +64,17 @@ export default async function ConsentPage({
       <p className="text-sm">
         {strings.actsAs} <strong>{data.user.email}</strong>{strings.actsAsSuffix}
       </p>
-      <p className="text-sm text-muted-foreground">{strings.returnsTo(data.redirect_uri)}</p>
+      <div className="space-y-1">
+        <p className="text-sm">{strings.redirectHost}</p>
+        <p className="break-all font-mono text-lg font-semibold">{destination.host}</p>
+      </div>
+      {!destination.known && (
+        <div role="alert" className="space-y-1 rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-sm">
+          <p className="font-semibold text-destructive">{strings.unknownHostTitle}</p>
+          <p>{strings.unknownHost}</p>
+        </div>
+      )}
+      <p className="break-all text-sm text-muted-foreground">{strings.returnsTo(data.redirect_uri)}</p>
       <form action={decide} className="flex gap-2">
         <input type="hidden" name="authorization_id" value={data.authorization_id} />
         <button name="decision" value="approve" className="rounded bg-primary px-4 py-2 text-primary-foreground">{strings.approve}</button>
