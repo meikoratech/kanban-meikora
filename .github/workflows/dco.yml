@@ -17,10 +17,17 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           fail=0
           for sha in $(git rev-list --no-merges "$BASE..$HEAD"); do
             email=$(git log -1 --format='%ae' "$sha")
+            # Dependabot cannot sign off. Its commits are exempt only in its own
+            # pull requests, so a forged author email elsewhere still fails.
+            if [ "$PR_AUTHOR" = "dependabot[bot]" ] && [ "$email" = "49699333+dependabot[bot]@users.noreply.github.com" ]; then
+              echo "Commit ${sha:0:7} is from Dependabot: sign-off not required."
+              continue
+            fi
             if ! git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' "$sha" | grep -qiF "<$email>"; then
               echo "::error::Commit ${sha:0:7} ($(git log -1 --format='%s' "$sha")) has no 'Signed-off-by: ... <$email>'."
               fail=1

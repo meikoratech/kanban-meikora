@@ -67,7 +67,7 @@ git rebase --signoff main                # every commit in the branch
 git push --force-with-lease
 ```
 
-The DCO check in CI fails while any commit in the pull request lacks a matching sign-off.
+The DCO check in CI fails while any commit in the pull request lacks a matching sign-off. The only exception is Dependabot's own commits in its own pull requests, since it cannot sign off.
 
 ## License of contributions
 
