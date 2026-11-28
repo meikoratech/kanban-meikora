@@ -32,7 +32,7 @@ Access control lives in the database: the web app and the MCP server always quer
 
 ## Run locally
 
-You need Node 22, Docker and the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started).
+You need Node 22 with npm 11 (`npm install -g npm@11`, the exact version is in `packageManager` in `package.json`), Docker and the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started).
 
 ```bash
 npm ci

@@ -32,7 +32,7 @@ Quem decide o acesso é o banco: a web e o MCP consultam sempre com o token da p
 
 ## Rodar localmente
 
-Precisa de Node 22, Docker e a [CLI do Supabase](https://supabase.com/docs/guides/local-development/cli/getting-started).
+Precisa de Node 22 com npm 11 (`npm install -g npm@11`; a versão exata está em `packageManager` no `package.json`), Docker e a [CLI do Supabase](https://supabase.com/docs/guides/local-development/cli/getting-started).
 
 ```bash
 npm ci
