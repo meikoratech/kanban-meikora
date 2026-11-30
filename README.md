@@ -61,7 +61,7 @@ npm run e2e            # Playwright, against the local Supabase
 npm run cf:preview     # run in the Cloudflare runtime (uses .dev.vars)
 ```
 
-Keep `.env.local` in place when you build: `next build` gives it priority over `.env.production`, which holds the public addresses of the Meikora instance. For `npm run cf:preview`, also copy `.env.local` to `.dev.vars`: values missing there fall back to the `vars` in `wrangler.jsonc`, which also point to the Meikora instance. Never point a local build at it.
+`npm run build` reads the Supabase address and key from `.env.local`, so keep it in place when you build. For `npm run cf:preview`, also copy `.env.local` to `.dev.vars`: values missing there fall back to the `vars` in `wrangler.jsonc`, which point to the Meikora instance. Never point a local build at it.
 
 ## Self-hosting
 

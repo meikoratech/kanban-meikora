@@ -5,7 +5,8 @@
 //   <publishable-key>          chave publicável do Supabase (Project Settings > API Keys)
 //   <app-url>                  endereço do Worker, ex.: https://my-kanban.my-account.workers.dev
 //   sender@example.com         em EMAIL_FROM: remetente num domínio verificado no seu provedor de e-mail
-// Os mesmos valores públicos vão no .env.production (modelo em .env.production.example).
+// Os mesmos valores públicos vão no ambiente do build: Build variables do Workers Builds ou um
+// .env.production fora do git (modelo em .env.production.example).
 // Nunca ponha segredos aqui: eles vão com `wrangler secret put`.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
