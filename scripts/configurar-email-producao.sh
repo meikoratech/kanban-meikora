@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Liga o envio de e-mail em producao. Rode uma vez, na raiz do repositorio:
 #   KANBAN_SUPABASE_REF=<project-ref> KANBAN_APP_URL=<app-url> bash scripts/configurar-email-producao.sh
-# O ref e o subdominio de NEXT_PUBLIC_SUPABASE_URL no wrangler.jsonc, e o app e o
+# O ref e o subdominio de NEXT_PUBLIC_SUPABASE_URL nas variaveis do Worker, e o app e o
 # endereco https do Worker.
 # 1. Grava a chave do MillionSend no Worker (pede para colar).
 # 2. Gera um segredo novo e grava no Worker e no Vault do Supabase, para o banco
@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 
 REF="${KANBAN_SUPABASE_REF:-}"
 case "$REF" in
-  "") echo "Defina KANBAN_SUPABASE_REF com o ref do projeto Supabase (o subdominio de NEXT_PUBLIC_SUPABASE_URL no wrangler.jsonc)."; exit 1 ;;
+  "") echo "Defina KANBAN_SUPABASE_REF com o ref do projeto Supabase (o subdominio de NEXT_PUBLIC_SUPABASE_URL nas variaveis do Worker)."; exit 1 ;;
   *[!a-z0-9]*) echo "KANBAN_SUPABASE_REF invalido: use o ref do projeto (so letras minusculas e numeros)."; exit 1 ;;
 esac
 APP="${KANBAN_APP_URL:-}"

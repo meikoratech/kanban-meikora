@@ -54,7 +54,7 @@ O app está pronto e em produção. O trabalho agora é de melhorias, UX e UI. R
 - Sem provedor configurado, o Worker responde 503 e não reserva nada.
 - Local: `MAILPIT_URL` manda para o Mailpit (http://127.0.0.1:54324). O seed grava no Vault a URL `host.docker.internal:3000` e o segredo de `.env.example`.
 - Templates em `src/server/email` (React Email, renderizado com `react-dom/server`, que roda no Worker). Os textos dos e-mails ficam em `src/server/email/textos.ts`, não em `strings-pt.ts`.
-- Remetente: `EMAIL_FROM` em `vars` do `wrangler.jsonc`, num domínio verificado no provedor de e-mail (DKIM, SPF e DMARC).
+- Remetente: `EMAIL_FROM` nas variáveis de runtime do Worker (painel), num domínio verificado no provedor de e-mail (DKIM, SPF e DMARC).
 - Convite e senha em produção saem pelo hook `send_email` do Auth (`/api/auth/send-email`, segredo `SEND_EMAIL_HOOK_SECRET`), não por SMTP: o MillionSend Cloud não tem relay. Os textos ficam em `textos.ts`. Local usa os templates de `supabase/templates` e o Mailpit.
 - Bounce, reclamação, falha e supressão chegam em `/api/webhooks/millionsend` (Standard Webhooks, `MILLIONSEND_WEBHOOK_SECRET`) e vão para `email_events`, que aparece no log de e-mails. O MillionSend já suprime sozinho o endereço com hard bounce ou reclamação.
 
@@ -132,5 +132,5 @@ supabase gen types typescript --local > src/types/database.ts
 - Código não pode usar `eval` nem `new Function`. Por isso o `next.config.ts` aponta o shim do SDK do MCP para a versão de Workers.
 - Toda mudança em rota deve ser testada com `npm run cf:preview`, além do `npm run dev`.
 - Precisa do Workers Paid: o plano grátis dá 10 ms de CPU por requisição, e as telas gastam de 40 a 350 ms (o MCP, cerca de 285 ms em média). O pago dá até 30 s.
-- Valores públicos ficam nas Build variables do Workers Builds (build: `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) e em `vars` no `wrangler.jsonc` (runtime). Não há `.env.production` no repo. Segredos só com `wrangler secret`, e localmente em `.dev.vars`.
+- Valores públicos ficam nas Build variables do Workers Builds (build: `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) e nas variáveis de runtime do painel do Worker (Settings > Variables and Secrets), mantidas no deploy pelo `keep_vars: true` do `wrangler.jsonc`, que não guarda valores da instância. Não há `.env.production` no repo. Segredos só com `wrangler secret`, e localmente em `.dev.vars`.
 - Publique pelo push na `main`. Não rode `npm run cf:deploy` na sua máquina: o pacote sairia com os valores do `.env.local`, que apontam para o Supabase local.
