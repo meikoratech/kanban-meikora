@@ -76,7 +76,7 @@ O endereço do MCP é `https://<seu-app>/api/mcp`. A autenticação é por OAuth
 
 Tools disponíveis: `list_projects`, `create_project`, `list_states_and_labels`, `list_members`, `my_tasks`, `search_tasks`, `get_task`, `create_task`, `bulk_create_tasks`, `update_task`, `add_comment`, `archive_task`, `team_workload`, `list_pages`, `get_page`, `create_page`, `update_page`. O limite é de 60 chamadas por minuto, por pessoa.
 
-Quem é da equipe da Meikora encontra o endereço da nossa instância e o passo a passo em [docs/guia-da-equipe.md](docs/guia-da-equipe.md).
+Para quem usa o app no dia a dia, há um passo a passo em [docs/guia-de-uso.md](docs/guia-de-uso.md). Para manter uma instância no ar: [docs/operacao.md](docs/operacao.md).
 
 ## Contribuir
 

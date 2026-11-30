@@ -76,6 +76,8 @@ The MCP endpoint is `https://<your-app>/api/mcp`. Authentication is OAuth: the p
 
 Available tools: `list_projects`, `create_project`, `list_states_and_labels`, `list_members`, `my_tasks`, `search_tasks`, `get_task`, `create_task`, `bulk_create_tasks`, `update_task`, `add_comment`, `archive_task`, `team_workload`, `list_pages`, `get_page`, `create_page`, `update_page`. Each person is limited to 60 tool calls per minute.
 
+A walkthrough for people using the app (in Portuguese, like the interface) is in [docs/guia-de-uso.md](docs/guia-de-uso.md). Running an instance day to day: [docs/operacao.md](docs/operacao.md).
+
 ## Contributing
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: every commit must be signed off under the [Developer Certificate of Origin](https://developercertificate.org) (`git commit -s`). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).

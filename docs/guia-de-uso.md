@@ -1,12 +1,10 @@
-# Guia da equipe: Kanban Meikora
+# Guia de uso: Kanban Meikora
 
-Endereço: https://kanban-meikora.meikoratechnology.workers.dev
-
-Treinamento de uns 30 minutos. Siga na ordem, com o app aberto.
+Para quem usa o app no dia a dia. É um treinamento de uns 30 minutos: siga na ordem, com o app aberto no endereço da sua instância.
 
 ## 1. Entrar
 
-1. Você recebe o e-mail **"Você foi convidado para o Kanban Meikora"** (de avisos@meikoratechnology.com). Não achou? Olhe o spam.
+1. Você recebe o e-mail **"Você foi convidado para o Kanban Meikora"** (do remetente configurado na instância). Não achou? Olhe o spam.
 2. Clique em **Aceitar convite**, escreva seu nome e crie uma senha de pelo menos 10 caracteres.
 3. O link vale 24 horas. Venceu? Peça um novo convite a quem chamou você.
 
@@ -36,7 +34,7 @@ Treinamento de uns 30 minutos. Siga na ordem, com o app aberto.
 
 O Claude age como você: vê e altera só o que você pode nos projetos, e a atividade da task mostra **"pelo Claude"**. Ele não apaga nada: no máximo arquiva.
 
-O passo a passo para conectar e exemplos de pedidos estão no [README](../README.md#conectar-o-claude-para-organizar-as-tasks).
+O endereço do MCP e o passo a passo para conectar estão no [README](../README.pt-BR.md#conectar-o-claude-mcp).
 
 **Ligou a verificação em duas etapas depois de conectar?** O Claude passa a responder que precisa reconectar. Em Settings > Connectors, desconecte o kanban-meikora e conecte de novo.
 
@@ -68,4 +66,4 @@ Tecle **?** em qualquer tela para ver todos.
 - **Convidar:** menu **Membros**, com o papel (membro ou admin) e os projetos.
 - **Projeto novo:** menu **Projetos** > **Novo projeto**. Identificador de 2 a 10 letras (vira o prefixo, como `SITE-12`).
 - **Estados, labels e membros do projeto:** aba **Configurações** do projeto.
-- **Backup:** o banco tem backup todo domingo, feito a partir de um repositório privado de operação. A senha para abrir está no gerenciador de senhas do dono. Como restaurar: `docs/operacao.md`.
+- **Backup:** este repositório não faz backup do banco. Como montar um e como restaurar: [operacao.md](operacao.md#backup).
