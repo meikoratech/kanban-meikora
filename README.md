@@ -32,11 +32,13 @@ Access control lives in the database: the web app and the MCP server always quer
 
 ## Run locally
 
+Everything runs on your machine: the database, auth, storage and email all come from the local Supabase stack in Docker. You don't need a Supabase, Cloudflare or email provider account, nor any access to the Meikora instance.
+
 You need Node 22 with npm 11 (`npm install -g npm@11`, the exact version is in `packageManager` in `package.json`), Docker and the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started).
 
 ```bash
 npm ci
-supabase start
+supabase start            # applies every migration and supabase/seed.sql
 cp .env.example .env.local
 ```
 
@@ -58,6 +60,8 @@ supabase test db       # pgTAP
 npm run e2e            # Playwright, against the local Supabase
 npm run cf:preview     # run in the Cloudflare runtime (uses .dev.vars)
 ```
+
+Keep `.env.local` in place when you build: `next build` gives it priority over `.env.production`, which holds the public addresses of the Meikora instance. For `npm run cf:preview`, also copy `.env.local` to `.dev.vars`: values missing there fall back to the `vars` in `wrangler.jsonc`, which also point to the Meikora instance. Never point a local build at it.
 
 ## Self-hosting
 

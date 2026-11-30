@@ -1,6 +1,6 @@
 # Contributing to Kanban Meikora
 
-Thanks for your interest. This guide explains how changes get in, the rules for database migrations, and the sign-off every commit needs.
+Thanks for your interest. This guide explains how changes get in, the rules for database migrations, and the sign-off every commit needs. We use the [Developer Certificate of Origin](#developer-certificate-of-origin-dco) (`git commit -s`), not a Contributor License Agreement: there is nothing to sign besides your commits.
 
 The app's interface, code comments and most internal docs are in Brazilian Portuguese. Issues and pull requests can be written in English or Portuguese.
 
@@ -14,7 +14,7 @@ The app's interface, code comments and most internal docs are in Brazilian Portu
 ## Workflow
 
 1. Fork the repository and create a branch from `main`.
-2. Set up the local environment as described in the [README](README.md#run-locally).
+2. Set up the local environment as described in the [README](README.md#run-locally). Everything runs against the local Supabase stack in Docker, with emails caught by Mailpit: you need no cloud account and no access to the Meikora instance, and you should never point a local build at it.
 3. Make your change with tests: Vitest for code in `src/`, pgTAP in `supabase/tests` for anything in the database, Playwright in `e2e/` for user flows when it makes sense.
 4. Run the checks locally:
 

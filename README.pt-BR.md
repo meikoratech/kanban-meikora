@@ -32,11 +32,13 @@ Quem decide o acesso é o banco: a web e o MCP consultam sempre com o token da p
 
 ## Rodar localmente
 
+Tudo roda na sua máquina: banco, login, arquivos e e-mail vêm do Supabase local, no Docker. Não precisa de conta no Supabase, na Cloudflare nem em provedor de e-mail, nem de acesso à instância da Meikora.
+
 Precisa de Node 22 com npm 11 (`npm install -g npm@11`; a versão exata está em `packageManager` no `package.json`), Docker e a [CLI do Supabase](https://supabase.com/docs/guides/local-development/cli/getting-started).
 
 ```bash
 npm ci
-supabase start
+supabase start            # aplica todas as migrations e o supabase/seed.sql
 cp .env.example .env.local
 ```
 
@@ -58,6 +60,8 @@ supabase test db       # pgTAP
 npm run e2e            # Playwright, contra o Supabase local
 npm run cf:preview     # roda no runtime da Cloudflare (usa .dev.vars)
 ```
+
+Mantenha o `.env.local` ao rodar o build: o `next build` dá prioridade a ele sobre o `.env.production`, que tem os endereços públicos da instância da Meikora. Para o `npm run cf:preview`, copie também o `.env.local` para `.dev.vars`: o que faltar ali vem das `vars` do `wrangler.jsonc`, que também apontam para a instância da Meikora. Nunca aponte um build local para ela.
 
 ## Hospedar a sua instância
 

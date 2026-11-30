@@ -4,7 +4,7 @@
 
 Task manager para equipes, com servidor MCP próprio: Next.js + Supabase + Cloudflare Workers. Interface em português.
 
-A construção terminou em 09/11/2026 e o app está em produção. Daqui em diante, o trabalho é de melhorias, UX e UI. Produção, backup, custos e limites: `docs/operacao.md`. Uso e conexão do Claude: `README.md` e `docs/guia-da-equipe.md`.
+O app está pronto e em produção. O trabalho agora é de melhorias, UX e UI. Rodar local: `README.md`. Subir uma instância: `docs/self-hosting.md`. Operação, limites conhecidos e ideias: `docs/operacao.md`. Contribuir: `CONTRIBUTING.md`.
 
 ## Regras que não podem ser esquecidas
 
@@ -54,7 +54,7 @@ A construção terminou em 09/11/2026 e o app está em produção. Daqui em dian
 - Sem provedor configurado, o Worker responde 503 e não reserva nada.
 - Local: `MAILPIT_URL` manda para o Mailpit (http://127.0.0.1:54324). O seed grava no Vault a URL `host.docker.internal:3000` e o segredo de `.env.example`.
 - Templates em `src/server/email` (React Email, renderizado com `react-dom/server`, que roda no Worker). Os textos dos e-mails ficam em `src/server/email/textos.ts`, não em `strings-pt.ts`.
-- Remetente: `EMAIL_FROM` em `vars` do `wrangler.jsonc`. Domínio `meikoratechnology.com` verificado no MillionSend (DKIM, SPF e DMARC na Cloudflare).
+- Remetente: `EMAIL_FROM` em `vars` do `wrangler.jsonc`, num domínio verificado no provedor de e-mail (DKIM, SPF e DMARC).
 - Convite e senha em produção saem pelo hook `send_email` do Auth (`/api/auth/send-email`, segredo `SEND_EMAIL_HOOK_SECRET`), não por SMTP: o MillionSend Cloud não tem relay. Os textos ficam em `textos.ts`. Local usa os templates de `supabase/templates` e o Mailpit.
 - Bounce, reclamação, falha e supressão chegam em `/api/webhooks/millionsend` (Standard Webhooks, `MILLIONSEND_WEBHOOK_SECRET`) e vão para `email_events`, que aparece no log de e-mails. O MillionSend já suprime sozinho o endereço com hard bounce ou reclamação.
 
@@ -77,7 +77,7 @@ A construção terminou em 09/11/2026 e o app está em produção. Daqui em dian
 - CSP com nonce nas páginas (`src/proxy.ts`), e cabeçalhos fixos (HSTS, frame, nosniff, referrer) em `src/lib/security-headers.ts`, aplicados pelo `next.config.ts`. Script inline precisa do `nonce` lido de `headers().get("x-nonce")`.
 - Limite por IP do Workers (`ratelimits` no `wrangler.jsonc`, `src/server/rate-limit.ts`): 120/min nos webhooks e no hook do Auth, 10/min nos formulários de login, senha, convite e código. No `next dev` não limita. O do MCP continua no Postgres.
 - MFA TOTP é opcional (`/settings/security`). Com fator verificado, a RLS só entrega dados a sessão `aal2`. Token do OAuth sempre nasce `aal1` e o Auth aprova mesmo com `aal1`: por isso só vale o `client_id` aprovado pela tela de consentimento com `aal2` (`oauth_mfa_clients`). Quem liga o MFA depois de conectar o Claude precisa reconectar.
-- Backup: `pg_dump` semanal criptografado, rodado de um repositório privado de operação, fora deste repo (que é público). O plano grátis do Supabase não faz backup. Não traga workflow de backup nem os segredos dele para cá.
+- Backup: fica fora deste repo, que é público (artifacts de Actions de repo público podem ser baixados por qualquer pessoa). O plano grátis do Supabase não faz backup. Não traga workflow de backup nem os segredos dele para cá.
 
 ## Comandos
 
@@ -102,7 +102,7 @@ supabase gen types typescript --local > src/types/database.ts
 - `mcp-handler` 2.x: a rota é `src/app/api/mcp/route.ts` (URL `/api/mcp`, sem `[transport]`), `inputSchema` recebe `z.object(...)`, e o token vem de `ctx.http?.authInfo`.
 - Metadados OAuth em `/.well-known/oauth-protected-resource/api/mcp` (e também na raiz).
 - Next 16: `middleware` agora é `proxy.ts`.
-- Hospedagem na Cloudflare Workers com OpenNext, no lugar da Vercel. O Vercel Pro seria obrigatório para repositório privado de organização.
+- Hospedagem na Cloudflare Workers com OpenNext.
 
 ## Auth
 
@@ -110,8 +110,8 @@ supabase gen types typescript --local > src/types/database.ts
 - Os links de convite e de senha trazem `token_hash` e abrem um formulário. O token só é gasto no envio, porque filtros de e-mail visitam links.
 - `accepted_at` marca o convite como consumido, o que acontece quando o usuário é criado, antes de a pessoa definir a senha.
 - Auth de produção: `deploy/producao/supabase/config.toml`, com `supabase config diff` antes do `push`. O `supabase/config.toml` da raiz tem valores locais. A CLI recusa arquivo fora do `--workdir`, por isso os templates têm uma cópia ali: mude os dois (o CI compara).
-- `supabase/.temp` aponta para um projeto antigo: sempre passe `--project-ref <project-ref>` (o ref de produção é o subdomínio de `NEXT_PUBLIC_SUPABASE_URL` no `wrangler.jsonc`).
-- O `config push` não aplica `[auth.rate_limit]`. O limite de e-mails do Auth (30 por hora) foi mudado no painel, em Authentication > Rate Limits; com o padrão (2), o terceiro convite da hora falha com `over_email_send_rate_limit`.
+- Em comando contra um projeto remoto, sempre passe `--project-ref <project-ref>`, sem confiar no projeto vinculado em `supabase/.temp` (fora do git). O ref é o subdomínio de `NEXT_PUBLIC_SUPABASE_URL` da instância.
+- O `config push` não aplica `[auth.rate_limit]`. O limite de e-mails do Auth muda só no painel, em Authentication > Rate Limits; com o padrão (2 por hora), o terceiro convite da hora falha com `over_email_send_rate_limit`.
 
 ## MCP
 
@@ -131,6 +131,6 @@ supabase gen types typescript --local > src/types/database.ts
 - Não ligar `cacheComponents` nem `partialPrefetching`: com eles, o `/login` travou no runtime.
 - Código não pode usar `eval` nem `new Function`. Por isso o `next.config.ts` aponta o shim do SDK do MCP para a versão de Workers.
 - Toda mudança em rota deve ser testada com `npm run cf:preview`, além do `npm run dev`.
-- A conta está no Workers Paid (US$ 5 por mês) desde 06/11/2026: até 30 s de CPU por requisição e 30 milhões de ms por mês incluídos, depois US$ 0,30 por milhão de requisições. As telas gastam de 40 a 350 ms e o MCP cerca de 285 ms em média, bem dentro do limite.
+- Precisa do Workers Paid: o plano grátis dá 10 ms de CPU por requisição, e as telas gastam de 40 a 350 ms (o MCP, cerca de 285 ms em média). O pago dá até 30 s.
 - Valores públicos ficam em `.env.production` (build) e em `vars` no `wrangler.jsonc` (runtime). Segredos só com `wrangler secret`, e localmente em `.dev.vars`.
 - Publique pelo push na `main`. Não rode `npm run cf:deploy` na sua máquina: o `.env.local` tem prioridade sobre o `.env.production` e colocaria a URL local no pacote.
