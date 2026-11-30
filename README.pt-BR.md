@@ -61,7 +61,7 @@ npm run e2e            # Playwright, contra o Supabase local
 npm run cf:preview     # roda no runtime da Cloudflare (usa .dev.vars)
 ```
 
-Mantenha o `.env.local` ao rodar o build: o `next build` dá prioridade a ele sobre o `.env.production`, que tem os endereços públicos da instância da Meikora. Para o `npm run cf:preview`, copie também o `.env.local` para `.dev.vars`: o que faltar ali vem das `vars` do `wrangler.jsonc`, que também apontam para a instância da Meikora. Nunca aponte um build local para ela.
+O `npm run build` lê o endereço e a chave do Supabase do `.env.local`, então mantenha esse arquivo ao rodar o build. Para o `npm run cf:preview`, copie também o `.env.local` para `.dev.vars`: o que faltar ali vem das `vars` do `wrangler.jsonc`, que apontam para a instância da Meikora. Nunca aponte um build local para ela.
 
 ## Hospedar a sua instância
 

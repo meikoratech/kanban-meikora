@@ -132,5 +132,5 @@ supabase gen types typescript --local > src/types/database.ts
 - Código não pode usar `eval` nem `new Function`. Por isso o `next.config.ts` aponta o shim do SDK do MCP para a versão de Workers.
 - Toda mudança em rota deve ser testada com `npm run cf:preview`, além do `npm run dev`.
 - Precisa do Workers Paid: o plano grátis dá 10 ms de CPU por requisição, e as telas gastam de 40 a 350 ms (o MCP, cerca de 285 ms em média). O pago dá até 30 s.
-- Valores públicos ficam em `.env.production` (build) e em `vars` no `wrangler.jsonc` (runtime). Segredos só com `wrangler secret`, e localmente em `.dev.vars`.
-- Publique pelo push na `main`. Não rode `npm run cf:deploy` na sua máquina: o `.env.local` tem prioridade sobre o `.env.production` e colocaria a URL local no pacote.
+- Valores públicos ficam nas Build variables do Workers Builds (build: `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) e em `vars` no `wrangler.jsonc` (runtime). Não há `.env.production` no repo. Segredos só com `wrangler secret`, e localmente em `.dev.vars`.
+- Publique pelo push na `main`. Não rode `npm run cf:deploy` na sua máquina: o pacote sairia com os valores do `.env.local`, que apontam para o Supabase local.

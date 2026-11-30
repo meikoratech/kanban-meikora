@@ -55,14 +55,14 @@ Keep that value for step 4. `config push` does not apply `[auth.rate_limit]`: ra
 
 Public values are read in two places, and both must hold the same values:
 
-- `.env.production`, read by `next build` (they end up in the browser bundle);
+- the build environment, read by `next build` (the `NEXT_PUBLIC_*` values end up in the browser bundle). With Workers Builds, these are the **Build variables** of the Worker (Settings > Builds). Building from your machine, put them in a `.env.production` that stays out of git (`.env.production.example` is the template);
 - `vars` and `previews.vars` in `wrangler.jsonc`, read by the Worker at runtime.
 
-Set in both: `NEXT_PUBLIC_SUPABASE_URL` (`https://<project-ref>.supabase.co`), `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Project Settings > API Keys) and `APP_URL` (`<app-url>`). In `wrangler.jsonc`, also set `name` to `<worker-name>` and `EMAIL_FROM` to a sender on a domain verified with your email provider.
+The build needs `NEXT_PUBLIC_SUPABASE_URL` (`https://<project-ref>.supabase.co`) and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Project Settings > API Keys). The runtime needs both plus `APP_URL` (`<app-url>`). In `wrangler.jsonc`, also set `name` to `<worker-name>` and `EMAIL_FROM` to a sender on a domain verified with your email provider.
 
-Optional: `NEXT_PUBLIC_SOURCE_CODE_URL` in `.env.production` points the "Source code" link in the sidebar to your fork. AGPL-3.0 requires offering the source of the version you run, so set it if you changed the code. It is fixed at build time: change it and run the build again. Empty or non-http(s) values fall back to the official repository.
+Optional: `NEXT_PUBLIC_SOURCE_CODE_URL` in the build environment points the "Source code" link in the sidebar to your fork. AGPL-3.0 requires offering the source of the version you run, so set it if you changed the code. It is fixed at build time: change it and run the build again. Empty or non-http(s) values fall back to the official repository.
 
-Never put secrets in these files.
+Never put secrets in these values.
 
 ## 4. Secrets
 
@@ -86,9 +86,9 @@ supabase db query --linked --project-ref <project-ref> \
 
 ## 5. Deploy
 
-The simplest way is [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/): connect your repository to the Worker, with `npx opennextjs-cloudflare build` as the build command and `npx opennextjs-cloudflare deploy` as the deploy command. Every push to `main` then deploys.
+The simplest way is [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/): connect your repository to the Worker, with `npx opennextjs-cloudflare build` as the build command and `npx opennextjs-cloudflare deploy` as the deploy command, and set the Build variables from step 3. Every push to `main` then deploys.
 
-To deploy from your machine instead, run `npm run cf:deploy` in a checkout **without** `.env.local`: that file takes precedence over `.env.production` and would put local addresses in the bundle.
+To deploy from your machine instead, create the `.env.production` from step 3 and run `npm run cf:deploy` in a checkout **without** `.env.local`: that file takes precedence over `.env.production` and would put local addresses in the bundle.
 
 ## 6. First owner
 
