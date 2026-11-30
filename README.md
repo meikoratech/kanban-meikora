@@ -32,11 +32,13 @@ Access control lives in the database: the web app and the MCP server always quer
 
 ## Run locally
 
+Everything runs on your machine: the database, auth, storage and email all come from the local Supabase stack in Docker. You don't need a Supabase, Cloudflare or email provider account, nor any access to the Meikora instance.
+
 You need Node 22 with npm 11 (`npm install -g npm@11`, the exact version is in `packageManager` in `package.json`), Docker and the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started).
 
 ```bash
 npm ci
-supabase start
+supabase start            # applies every migration and supabase/seed.sql
 cp .env.example .env.local
 ```
 
@@ -59,6 +61,8 @@ npm run e2e            # Playwright, against the local Supabase
 npm run cf:preview     # run in the Cloudflare runtime (uses .dev.vars)
 ```
 
+Keep `.env.local` in place when you build: `next build` gives it priority over `.env.production`, which holds the public addresses of the Meikora instance. For `npm run cf:preview`, also copy `.env.local` to `.dev.vars`: values missing there fall back to the `vars` in `wrangler.jsonc`, which also point to the Meikora instance. Never point a local build at it.
+
 ## Self-hosting
 
 You can run your own instance on a Supabase project and a Cloudflare account. The step-by-step guide is in [docs/self-hosting.md](docs/self-hosting.md).
@@ -71,6 +75,8 @@ The MCP endpoint is `https://<your-app>/api/mcp`. Authentication is OAuth: the p
 - **Claude Code:** `claude mcp add --transport http kanban https://<your-app>/api/mcp`, then `/mcp` inside Claude Code to sign in.
 
 Available tools: `list_projects`, `create_project`, `list_states_and_labels`, `list_members`, `my_tasks`, `search_tasks`, `get_task`, `create_task`, `bulk_create_tasks`, `update_task`, `add_comment`, `archive_task`, `team_workload`, `list_pages`, `get_page`, `create_page`, `update_page`. Each person is limited to 60 tool calls per minute.
+
+A walkthrough for people using the app (in Portuguese, like the interface) is in [docs/guia-de-uso.md](docs/guia-de-uso.md). Running an instance day to day: [docs/operacao.md](docs/operacao.md).
 
 ## Contributing
 

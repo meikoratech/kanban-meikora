@@ -32,11 +32,13 @@ Quem decide o acesso é o banco: a web e o MCP consultam sempre com o token da p
 
 ## Rodar localmente
 
+Tudo roda na sua máquina: banco, login, arquivos e e-mail vêm do Supabase local, no Docker. Não precisa de conta no Supabase, na Cloudflare nem em provedor de e-mail, nem de acesso à instância da Meikora.
+
 Precisa de Node 22 com npm 11 (`npm install -g npm@11`; a versão exata está em `packageManager` no `package.json`), Docker e a [CLI do Supabase](https://supabase.com/docs/guides/local-development/cli/getting-started).
 
 ```bash
 npm ci
-supabase start
+supabase start            # aplica todas as migrations e o supabase/seed.sql
 cp .env.example .env.local
 ```
 
@@ -59,6 +61,8 @@ npm run e2e            # Playwright, contra o Supabase local
 npm run cf:preview     # roda no runtime da Cloudflare (usa .dev.vars)
 ```
 
+Mantenha o `.env.local` ao rodar o build: o `next build` dá prioridade a ele sobre o `.env.production`, que tem os endereços públicos da instância da Meikora. Para o `npm run cf:preview`, copie também o `.env.local` para `.dev.vars`: o que faltar ali vem das `vars` do `wrangler.jsonc`, que também apontam para a instância da Meikora. Nunca aponte um build local para ela.
+
 ## Hospedar a sua instância
 
 Dá para rodar a sua própria instância com um projeto do Supabase e uma conta da Cloudflare. O passo a passo está em [docs/self-hosting.md](docs/self-hosting.md) (em inglês).
@@ -72,7 +76,7 @@ O endereço do MCP é `https://<seu-app>/api/mcp`. A autenticação é por OAuth
 
 Tools disponíveis: `list_projects`, `create_project`, `list_states_and_labels`, `list_members`, `my_tasks`, `search_tasks`, `get_task`, `create_task`, `bulk_create_tasks`, `update_task`, `add_comment`, `archive_task`, `team_workload`, `list_pages`, `get_page`, `create_page`, `update_page`. O limite é de 60 chamadas por minuto, por pessoa.
 
-Quem é da equipe da Meikora encontra o endereço da nossa instância e o passo a passo em [docs/guia-da-equipe.md](docs/guia-da-equipe.md).
+Para quem usa o app no dia a dia, há um passo a passo em [docs/guia-de-uso.md](docs/guia-de-uso.md). Para manter uma instância no ar: [docs/operacao.md](docs/operacao.md).
 
 ## Contribuir
 

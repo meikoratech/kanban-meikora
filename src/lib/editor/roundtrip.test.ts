@@ -5,7 +5,7 @@ import { Editor } from "@tiptap/core";
 import { describe, expect, it } from "vitest";
 import { editorExtensions } from "@/lib/editor/extensions";
 
-const dir = join(__dirname, "fixtures");
+const dir = join(__dirname, "roundtrip-fixtures");
 const fixtures = readdirSync(dir).filter((f) => f.endsWith(".md")).sort();
 
 function roundTrip(md: string): string {

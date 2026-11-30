@@ -1,6 +1,6 @@
 # Operação
 
-A construção terminou em 09/11/2026 (fases 0 a 8). O histórico detalhado de cada fase fica no git. Este arquivo guarda só o que ainda serve para manter o app no ar.
+Como manter uma instância no ar depois de subir (para subir, veja [self-hosting.md](self-hosting.md)). Vale para qualquer instância: os valores de cada uma ficam fora deste repositório.
 
 ## Ambiente
 
@@ -8,10 +8,10 @@ Nos comandos abaixo, troque `<project-ref>` pelo ref do projeto de produção: �
 
 | Peça | Onde |
 | --- | --- |
-| App | Cloudflare Workers (plano pago, US$ 5 por mês), em `kanban-meikora.meikoratechnology.workers.dev` |
-| Banco, Auth e arquivos | Supabase, projeto `<project-ref>`, plano grátis |
-| E-mail | MillionSend, domínio `meikoratechnology.com`, até 100 e-mails por dia no plano grátis |
-| Backup | Repositório privado de operação, todo domingo |
+| App | Cloudflare Workers, plano pago (o grátis dá 10 ms de CPU por requisição, e as telas gastam de 40 a 350 ms) |
+| Banco, Auth e arquivos | Supabase, projeto `<project-ref>` |
+| E-mail | MillionSend, num domínio verificado (DKIM, SPF e DMARC), remetente em `EMAIL_FROM` |
+| Backup | Fora deste repositório (veja [Backup](#backup)) |
 
 ## Publicar mudanças
 
@@ -62,7 +62,7 @@ npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
 
 ## Backup
 
-O `pg_dump` criptografado roda todo domingo a partir de um repositório privado de operação. O workflow, os segredos (`SUPABASE_DB_URL`, `BACKUP_PASSPHRASE`) e as instruções para trocar a URL do banco ficam lá, porque este repo é público e os artifacts de Actions de um repo público podem ser baixados por qualquer pessoa. A senha para abrir fica no gerenciador de senhas do dono. O backup leva só o banco: os arquivos anexados às tasks ficam de fora.
+O plano grátis do Supabase não faz backup. Rode um `pg_dump` criptografado agendado a partir de um repositório privado seu: o workflow e os segredos (a URL do banco e a senha do arquivo) ficam lá, porque artifacts de Actions de um repo público podem ser baixados por qualquer pessoa. Guarde a senha do arquivo fora do repositório. O `pg_dump` leva só o banco: os arquivos anexados às tasks ficam de fora.
 
 **Restaurar**, em um projeto novo do Supabase, depois de `gpg -d` e `tar -xzf`:
 
@@ -72,25 +72,19 @@ psql "$DB_URL" --single-transaction -f roles.sql -f schema.sql -c 'SET session_r
 
 Os segredos do Vault não voltam: rode de novo `scripts/configurar-email-producao.sh`.
 
-## Decisões em aberto
-
-- **Supabase Pro (US$ 25 por mês):** o plano grátis pausa o projeto depois de uma semana sem uso e não tem backup próprio nem proteção contra senhas vazadas. Não foi contratado.
-- **DMARC:** está em `p=none`, que só monitora. Depois de algumas semanas sem problema, dá para subir para `quarantine`.
-- **Domínio próprio:** o app segue no endereço `workers.dev`.
-
 ## Limites conhecidos
 
 **Acesso e segurança**
 
-- Perdeu o celular do MFA: o dono desliga o fator da pessoa no painel do Supabase (Authentication > Users). Não há códigos de recuperação.
+- Perdeu o celular do MFA: quem administra o projeto desliga o fator da pessoa no painel do Supabase (Authentication > Users). Não há códigos de recuperação.
 - O limite de taxa do Workers é por local da Cloudflare, aproximado: serve contra abuso, não como contagem exata.
-- O limite de e-mails do Auth (30 por hora) só muda no painel do Supabase, em Authentication > Rate Limits.
-- O pg_net deixa `anon` e `authenticated` executarem `net.http_*` e lerem as tabelas `net.http_request_queue` e `net._http_response`, onde o header `x-webhook-secret` do e-mail passa por um instante. Quem concede é o `supabase_admin`, então o `postgres` das migrations não consegue revogar. É risco aceito (KM-12) só enquanto o schema `net` ficar fora dos schemas expostos da API (`[api].schemas` do `config.toml`): nunca o inclua. O app chama o pg_net só por `app_private.call_email_worker`, que é security definer.
+- O limite de e-mails do Auth só muda no painel do Supabase, em Authentication > Rate Limits (o padrão é 2 por hora; o `config push` não aplica `[auth.rate_limit]`).
+- O pg_net deixa `anon` e `authenticated` executarem `net.http_*` e lerem as tabelas `net.http_request_queue` e `net._http_response`, onde o header `x-webhook-secret` do e-mail passa por um instante. Quem concede é o `supabase_admin`, então o `postgres` das migrations não consegue revogar. É risco aceito só enquanto o schema `net` ficar fora dos schemas expostos da API (`[api].schemas` do `config.toml`): nunca o inclua. O app chama o pg_net só por `app_private.call_email_worker`, que é security definer.
 
 **E-mail**
 
 - Convite e senha não passam pela fila: se o MillionSend estiver fora do ar, o convite falha na tela e é só reenviar.
-- Outlook não foi testado. Gmail chega na caixa de entrada.
+- Outlook não foi testado. Gmail chega na caixa de entrada, com DKIM, SPF e DMARC configurados.
 - O e-mail leva uma cópia da task no momento do aviso. Menção na descrição não avisa ninguém, só em comentário.
 
 **Tasks e MCP**

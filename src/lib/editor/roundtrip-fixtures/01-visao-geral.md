@@ -1,6 +1,6 @@
 # Visão geral
 
-Cliente: **Oikonomia**. Objetivo: reduzir o tempo de fechamento mensal de *5 dias* para 2.
+Cliente: **Acme**. Objetivo: reduzir o tempo de fechamento mensal de *5 dias* para 2.
 
 ## Ambientes
 
