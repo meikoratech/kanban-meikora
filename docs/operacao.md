@@ -4,7 +4,7 @@ Como manter uma instância no ar depois de subir (para subir, veja [self-hosting
 
 ## Ambiente
 
-Nos comandos abaixo, troque `<project-ref>` pelo ref do projeto de produção: é o subdomínio de `NEXT_PUBLIC_SUPABASE_URL` no `wrangler.jsonc`.
+Nos comandos abaixo, troque `<project-ref>` pelo ref do projeto de produção: é o subdomínio de `NEXT_PUBLIC_SUPABASE_URL` nas variáveis do Worker.
 
 | Peça | Onde |
 | --- | --- |
@@ -43,9 +43,9 @@ Devem aparecer só dois avisos: `auth_otp_long_expiry` (proposital, porque o lin
 
 ## Segredos
 
-Valores públicos ficam nas Build variables do Worker (Settings > Builds, lidas pelo `next build`) e em `vars` no `wrangler.jsonc` (lidas em runtime). Segredos ficam só no Worker, no Vault do Supabase e nos Actions secrets do GitHub.
+Valores públicos ficam nas Build variables do Worker (Settings > Builds, lidas pelo `next build`) e nas variáveis de runtime do Worker (Settings > Variables and Secrets). O `wrangler.jsonc` tem `keep_vars: true`, então o deploy mantém as do painel. Segredos ficam só no Worker, no Vault do Supabase e nos Actions secrets do GitHub.
 
-Os scripts de e-mail e de auth não têm valor padrão: passe `KANBAN_SUPABASE_REF` (o subdomínio de `NEXT_PUBLIC_SUPABASE_URL` no `wrangler.jsonc`) e, no de e-mail, `KANBAN_APP_URL` (o endereço https do app), ex.: `KANBAN_SUPABASE_REF=<project-ref> KANBAN_APP_URL=<app-url> bash scripts/configurar-email-producao.sh`. Sem eles, o script para antes de gravar qualquer coisa. Cada script mostra os valores antes de gravar. Modelos dos valores públicos: `wrangler.example.jsonc` e `.env.production.example`.
+Os scripts de e-mail e de auth não têm valor padrão: passe `KANBAN_SUPABASE_REF` (o subdomínio de `NEXT_PUBLIC_SUPABASE_URL` nas variáveis do Worker) e, no de e-mail, `KANBAN_APP_URL` (o endereço https do app), ex.: `KANBAN_SUPABASE_REF=<project-ref> KANBAN_APP_URL=<app-url> bash scripts/configurar-email-producao.sh`. Sem eles, o script para antes de gravar qualquer coisa. Cada script mostra os valores antes de gravar. Modelos dos valores públicos: `wrangler.example.jsonc` e `.env.production.example`.
 
 Para trocar, rode de novo o script correspondente:
 

@@ -2,7 +2,7 @@
 # E-mail do Auth (convite e senha) e webhook do MillionSend em producao.
 # Rode uma vez, na raiz do repositorio:
 #   KANBAN_SUPABASE_REF=<project-ref> bash scripts/configurar-auth-producao.sh
-# O ref e o subdominio de NEXT_PUBLIC_SUPABASE_URL no wrangler.jsonc.
+# O ref e o subdominio de NEXT_PUBLIC_SUPABASE_URL nas variaveis do Worker.
 # 1. Gera o segredo do hook `send_email`, grava no Worker e liga o hook no Auth
 #    (supabase config push com deploy/producao). O segredo nunca aparece na tela.
 # 2. Grava no Worker o segredo do webhook do MillionSend (pede para colar).
@@ -13,7 +13,7 @@ cd "$(dirname "$0")/.."
 
 REF="${KANBAN_SUPABASE_REF:-}"
 case "$REF" in
-  "") echo "Defina KANBAN_SUPABASE_REF com o ref do projeto Supabase (o subdominio de NEXT_PUBLIC_SUPABASE_URL no wrangler.jsonc)."; exit 1 ;;
+  "") echo "Defina KANBAN_SUPABASE_REF com o ref do projeto Supabase (o subdominio de NEXT_PUBLIC_SUPABASE_URL nas variaveis do Worker)."; exit 1 ;;
   *[!a-z0-9]*) echo "KANBAN_SUPABASE_REF invalido: use o ref do projeto (so letras minusculas e numeros)."; exit 1 ;;
 esac
 echo "Projeto Supabase: $REF"
