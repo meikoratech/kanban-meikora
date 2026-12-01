@@ -9,7 +9,7 @@ import { NotificationBell, NotificationsRealtime } from "@/components/app/notifi
 import { QueryProvider } from "@/components/app/query-provider";
 import { ThemeToggle } from "@/components/app/theme-toggle";
 import { t } from "@/lib/strings-pt";
-import { sourceCodeUrl } from "@/lib/source-code";
+import { sourceCodeUrl, UPSTREAM_SOURCE_CODE_URL } from "@/lib/source-code";
 import { getSession } from "@/server/session";
 import { initials } from "@/lib/people";
 import { logoutAction } from "./actions";
@@ -100,15 +100,27 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                 </button>
               </form>
             </div>
-            <a
-              href={sourceCodeUrl()}
-              target="_blank"
-              rel="noreferrer"
-              title={t.app.sourceCodeTitle}
-              className="mt-2 self-start rounded px-1.5 text-[10px] text-muted-foreground hover:text-foreground hover:underline"
-            >
-              {t.app.sourceCode}
-            </a>
+            <p className="mt-2 self-start px-1.5 text-[10px] text-muted-foreground">
+              <a
+                href={UPSTREAM_SOURCE_CODE_URL}
+                target="_blank"
+                rel="noreferrer"
+                title={t.app.madeByTitle}
+                className="rounded hover:text-foreground hover:underline"
+              >
+                {t.app.madeBy}
+              </a>
+              <span aria-hidden> · </span>
+              <a
+                href={sourceCodeUrl()}
+                target="_blank"
+                rel="noreferrer"
+                title={t.app.sourceCodeTitle}
+                className="rounded hover:text-foreground hover:underline"
+              >
+                {t.app.sourceCode}
+              </a>
+            </p>
           </>
         }
       >

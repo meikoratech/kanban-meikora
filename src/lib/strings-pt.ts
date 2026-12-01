@@ -4,7 +4,9 @@ export const t = {
     name: "Kanban Meikora",
     description: "Gerenciador de tarefas interno",
     sourceCode: "Código-fonte",
-    sourceCodeTitle: "Código-fonte do Kanban Meikora, sob a licença AGPL-3.0",
+    sourceCodeTitle: "Código-fonte do Kanban Meikora, sob a licença PolyForm Shield 1.0.0",
+    madeBy: "Feito pela Meikora",
+    madeByTitle: "Kanban Meikora é feito pela Meikora",
   },
   fields: {
     email: "E-mail",
