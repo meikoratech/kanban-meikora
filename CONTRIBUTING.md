@@ -71,7 +71,7 @@ The DCO check in CI fails while any commit in the pull request lacks a matching 
 
 ## License of contributions
 
-By contributing, you agree that your contribution is licensed under the project's license, the [GNU Affero General Public License v3.0 only](LICENSE) (`AGPL-3.0-only`). You keep the copyright of your contribution.
+By contributing, you agree that your contribution is licensed under the project's license, the [PolyForm Shield License 1.0.0](LICENSE) (`PolyForm-Shield-1.0.0`). You keep the copyright of your contribution.
 
 ## Code of Conduct
 

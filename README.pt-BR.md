@@ -84,7 +84,11 @@ Contribuições são bem-vindas. Leia antes o [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Licença
 
-O Kanban Meikora é software livre, sob a [GNU Affero General Public License v3.0 only](LICENSE) (`AGPL-3.0-only`). Quem modificar o código e oferecer o app a outras pessoas pela rede precisa oferecer a elas o código-fonte da versão modificada (seção 13 da licença).
+O Kanban Meikora tem o código aberto para leitura e é de uso gratuito, sob a [PolyForm Shield License 1.0.0](LICENSE) (`PolyForm-Shield-1.0.0`). Qualquer pessoa ou empresa pode usar sem pagar, subir a própria instância, mudar o código e compartilhá-lo. O que a licença proíbe é oferecer um produto que concorra com o Kanban Meikora: vender, revender ou oferecer o app como serviço hospedado para outras pessoas, pago ou gratuito.
+
+Quem repassar uma cópia precisa manter as linhas `Required Notice:` do começo do [LICENSE](LICENSE), que creditam a Meikora como autora.
+
+As versões publicadas antes desta mudança estavam sob a AGPL-3.0-only.
 
 A licença cobre o código, não os nomes e logos "Meikora" e "Kanban Meikora". Veja [TRADEMARKS.md](TRADEMARKS.md).
 

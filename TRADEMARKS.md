@@ -1,11 +1,11 @@
 # Trademarks
 
-The source code of Kanban Meikora is licensed under the [AGPL-3.0-only](LICENSE). That license covers the code. It does not grant any right to use the names "Meikora", "Meikora Technology" and "Kanban Meikora", or their logos and visual identity (the "Marks").
+The source code of Kanban Meikora is licensed under the [PolyForm Shield License 1.0.0](LICENSE). That license covers the code. It does not grant any right to use the names "Meikora", "Meikora Technology" and "Kanban Meikora", or their logos and visual identity (the "Marks").
 
 You may:
 
 - Say truthfully that your project is based on, forked from or compatible with Kanban Meikora.
-- Keep the copyright and license notices in the code, as the AGPL requires.
+- Keep the copyright and license notices in the code, including the `Required Notice:` lines of the LICENSE, as the license requires.
 
 You may not, without written permission:
 
@@ -18,4 +18,4 @@ If you run a modified version for other people, give it a different name and log
 
 # Marcas (resumo em português)
 
-A licença AGPL-3.0-only cobre o código, não os nomes "Meikora", "Meikora Technology" e "Kanban Meikora", nem os logos e a identidade visual. Você pode dizer que o seu projeto é baseado no Kanban Meikora ou compatível com ele. Para usar esses nomes ou logos na sua instância, fork, produto ou domínio, ou de um jeito que sugira apoio da Meikora, precisa de autorização por escrito. Quem roda uma versão modificada para outras pessoas deve dar a ela outro nome e outro logo.
+A licença PolyForm Shield 1.0.0 cobre o código, não os nomes "Meikora", "Meikora Technology" e "Kanban Meikora", nem os logos e a identidade visual. Você pode dizer que o seu projeto é baseado no Kanban Meikora ou compatível com ele. Para usar esses nomes ou logos na sua instância, fork, produto ou domínio, ou de um jeito que sugira apoio da Meikora, precisa de autorização por escrito. Quem roda uma versão modificada para outras pessoas deve dar a ela outro nome e outro logo.

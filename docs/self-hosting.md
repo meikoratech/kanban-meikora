@@ -60,7 +60,7 @@ Public values are read in two places, and both must hold the same values:
 
 The build needs `NEXT_PUBLIC_SUPABASE_URL` (`https://<project-ref>.supabase.co`) and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Project Settings > API Keys). The runtime needs both plus `APP_URL` (`<app-url>`). The runtime also needs `EMAIL_FROM`, a sender on a domain verified with your email provider. In `wrangler.jsonc`, set `name` to `<worker-name>`.
 
-Optional: `NEXT_PUBLIC_SOURCE_CODE_URL` in the build environment points the "Source code" link in the sidebar to your fork. AGPL-3.0 requires offering the source of the version you run, so set it if you changed the code. It is fixed at build time: change it and run the build again. Empty or non-http(s) values fall back to the official repository.
+Optional: `NEXT_PUBLIC_SOURCE_CODE_URL` in the build environment points the "Source code" link in the sidebar to your fork. Set it if you changed the code and publish your fork. It is fixed at build time: change it and run the build again. Empty or non-http(s) values fall back to the official repository.
 
 Never put secrets in these values.
 
@@ -103,6 +103,6 @@ The owner gets an invitation email, sets a password and can invite the rest of t
 
 ## 7. Before you open it to others
 
-- Replace the names and logos: the AGPL covers the code, not the Meikora marks (see [TRADEMARKS.md](../TRADEMARKS.md)).
-- If you changed the code, the AGPL (section 13) requires you to offer your users the source of the version you run. Publish your fork and make sure the app's source code link points to it.
+- Replace the names and logos: the license covers the code, not the Meikora marks (see [TRADEMARKS.md](../TRADEMARKS.md)).
+- The license ([PolyForm Shield 1.0.0](../LICENSE)) lets you run an instance for your own team or company at no cost. It does not let you sell, resell or host Kanban Meikora as a service for others, paid or free. Keep the `Required Notice:` lines of the LICENSE in any copy you pass on.
 - Backups: the Supabase free plan has none, so schedule an encrypted `pg_dump` of your database. If you run it from GitHub Actions, use a private repository: Actions artifacts of a public repository can be downloaded by anyone.

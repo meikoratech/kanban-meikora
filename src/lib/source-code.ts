@@ -1,4 +1,4 @@
-/** Repositorio oficial. Quem roda uma versao modificada aponta NEXT_PUBLIC_SOURCE_CODE_URL para o proprio fork (AGPL-3.0, secao 13). */
+/** Repositorio oficial. Quem roda uma versao modificada aponta NEXT_PUBLIC_SOURCE_CODE_URL para o proprio fork. O link "Feito pela Meikora" sempre aponta para ca. */
 export const UPSTREAM_SOURCE_CODE_URL = "https://github.com/meikoratech/kanban-meikora";
 
 /** Endereco do codigo-fonte mostrado no app. Valor vazio ou fora de http(s) cai no repositorio oficial. */

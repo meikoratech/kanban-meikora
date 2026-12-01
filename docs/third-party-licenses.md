@@ -1,8 +1,8 @@
 # Third-party licenses
 
-Kanban Meikora is licensed under the AGPL-3.0-only. Its dependencies keep their own licenses. This report lists them as of the lockfile in this commit, read from `package-lock.json` and each package's `package.json` and `LICENSE`.
+Kanban Meikora is licensed under the PolyForm Shield License 1.0.0. Its dependencies keep their own licenses. This report lists them as of the lockfile in this commit, read from `package-lock.json` and each package's `package.json` and `LICENSE`.
 
-**Summary:** every dependency that ships with the app (runtime) uses a permissive license (MIT, ISC, Apache-2.0, BSD, 0BSD, BlueOak-1.0.0) or a data license (CC-BY-4.0, for `caniuse-lite`). All of them are compatible with the AGPL-3.0. No runtime dependency is copyleft. Copyleft licenses (MPL-2.0, LGPL-3.0-or-later) appear only in build and test tools that are not part of the deployed app.
+**Summary:** every dependency that ships with the app (runtime) uses a permissive license (MIT, ISC, Apache-2.0, BSD, 0BSD, BlueOak-1.0.0) or a data license (CC-BY-4.0, for `caniuse-lite`). None of them restricts the license of the app that uses them. No runtime dependency is copyleft. Copyleft licenses (MPL-2.0, LGPL-3.0-or-later) appear only in build and test tools that are not part of the deployed app.
 
 To regenerate, run `npm ci` and check each package's `license` field in `package-lock.json`, or use a tool such as `npx license-checker --production --summary`.
 
