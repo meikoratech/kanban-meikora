@@ -33,14 +33,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <QueryProvider>
       <NotificationsRealtime userId={user.id} />
       <AppShell
-        mobileHeader={<NotificationBell className="ml-auto" align="right" />}
+        mobileHeader={<NotificationBell userId={user.id} className="ml-auto" align="right" />}
         sidebar={
           <>
             <div className="flex items-center gap-1">
               <Link href="/my-tasks" prefetch={false} aria-label={t.app.name} className="min-w-0 flex-1 rounded-md px-1.5 py-1 hover:bg-sidebar-accent">
                 <KanbanLogo />
               </Link>
-              <NotificationBell className="hidden md:block" />
+              <NotificationBell userId={user.id} className="hidden md:block" />
             </div>
             {workspaceId && <GlobalSearch workspaceId={workspaceId} projects={projects ?? []} />}
             <nav className="mt-3 flex flex-1 flex-col gap-0.5 overflow-y-auto text-sm">

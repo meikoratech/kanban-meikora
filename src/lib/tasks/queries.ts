@@ -9,7 +9,7 @@ import { escapeLike } from "./search";
 const TASK_LIMIT = 1000;
 
 const taskListColumns =
-  "id, project_id, sequence_id, parent_id, title, state_id, priority, due_date, sort_order, completed_at, archived_at, created_at, updated_at, task_assignees(user_id), task_labels(label_id)" as const;
+  "id, project_id, sequence_id, parent_id, title, state_id, priority, due_date, sort_order, completed_at, archived_at, created_at, updated_at, cover_path, task_assignees(user_id), task_labels(label_id)" as const;
 
 const taskDetailColumns =
   "id, project_id, sequence_id, parent_id, title, description_md, state_id, priority, due_date, sort_order, completed_at, archived_at, task_assignees(user_id), task_labels(label_id)" as const;
@@ -196,6 +196,28 @@ export function listMyTasks(db: Db, workspaceId: string, userId: string) {
   );
 }
 
+/** Minhas tasks abertas com prazo ate `until` (inclusive): o aviso de prazos do sino. */
+export async function listMyDeadlines(db: Db, userId: string, until: string) {
+  const { data, error } = await db
+    .from("tasks")
+    .select(
+      "id, sequence_id, title, due_date, projects!inner(identifier, archived_at), states!inner(group), mine:task_assignees!inner(user_id)",
+    )
+    .eq("mine.user_id", userId)
+    .is("archived_at", null)
+    .is("completed_at", null)
+    .is("projects.archived_at", null)
+    .not("states.group", "in", "(completed,cancelled)")
+    .not("due_date", "is", null)
+    .lte("due_date", until)
+    .order("due_date")
+    .limit(20);
+  if (error) throw new Error(error.code);
+  return data;
+}
+
+export type DeadlineItem = Awaited<ReturnType<typeof listMyDeadlines>>[number];
+
 const overviewColumns =
   "id, project_id, due_date, completed_at, updated_at, projects!inner(archived_at, workspace_id), states!inner(group), task_assignees(user_id)" as const;
 
@@ -328,6 +350,23 @@ export function listOpenTaskProjects(db: Db, workspaceId: string) {
       .order("id")
       .range(from, to),
   );
+}
+
+/** Descricao e ultimo comentario, para a previa ao passar o mouse no card. */
+export async function getTaskPreview(db: Db, taskId: string) {
+  const [task, comment] = await Promise.all([
+    db.from("tasks").select("description_md").eq("id", taskId).maybeSingle(),
+    db
+      .from("task_comments")
+      .select("body_md, created_at, profiles(full_name, email)")
+      .eq("task_id", taskId)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  ]);
+  if (task.error) throw new Error(task.error.code);
+  if (comment.error) throw new Error(comment.error.code);
+  return { description: task.data?.description_md ?? "", comment: comment.data };
 }
 
 /** Comentarios, atividade e anexos mais recentes, da web e do Claude. */

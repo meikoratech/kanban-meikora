@@ -25,6 +25,8 @@ const createInput = z.object({
   /** Escolhidos no formulario de nova task. */
   assigneeIds: z.array(z.uuid()).max(25).optional(),
   labelId: z.uuid().optional(),
+  /** Do modelo de task ou de duplicar. */
+  labelIds: z.array(z.uuid()).max(25).optional(),
 });
 
 /**
@@ -37,12 +39,13 @@ export async function createTask(
 ): Promise<ServiceResult<{ id: string; sequenceId: number }>> {
   const parsed = createInput.safeParse(input);
   if (!parsed.success) return fail("invalid");
-  const { projectId, assigneeId, assigneeIds = [], labelId, ...task } = parsed.data;
+  const { projectId, assigneeId, assigneeIds = [], labelId, labelIds = [], ...task } = parsed.data;
   const assignees = [...new Set([...assigneeIds, ...(assigneeId ? [assigneeId] : [])])];
+  const labels = [...new Set([...labelIds, ...(labelId ? [labelId] : [])])];
 
   const result = await createTasks(db, {
     projectId,
-    tasks: [{ ...task, assigneeIds: assignees, labelIds: labelId ? [labelId] : [] }],
+    tasks: [{ ...task, assigneeIds: assignees, labelIds: labels }],
   });
   if (!result.ok) return result;
   if (result.data.incomplete) return fail(result.data.incomplete.error);

@@ -10,6 +10,7 @@ import type { TaskListItem } from "@/lib/tasks/queries";
 import { cn } from "@/lib/utils";
 import { useProject } from "./project-context";
 import { DueBadge, PriorityBadge, PriorityIcon } from "./task-badges";
+import { CardCover, useHoverPreview } from "./task-card-extras";
 import { TaskCardMenu, type MenuAnchor } from "./task-card-menu";
 import { isTempId } from "./use-project-data";
 
@@ -170,9 +171,12 @@ function RenameField({ task, onDone }: { task: TaskListItem; onDone: () => void 
 }
 
 export function TaskBoardCard({ task, overlay }: { task: TaskListItem; overlay?: boolean }) {
+  const { project } = useProject();
   const { menu, renaming, stopRenaming, onContextMenu, trigger } = useCardMenu(task);
+  const hover = useHoverPreview(task.id, `${project.identifier}-${task.sequence_id}`, !overlay && !isTempId(task.id) && !menu && !renaming);
   return (
     <article
+      {...hover.handlers}
       onContextMenu={overlay ? undefined : onContextMenu}
       className={cn(
         "group card-in space-y-2 rounded-lg border bg-card p-3 text-card-foreground shadow-xs transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:border-foreground/20 hover:shadow-md",
@@ -180,6 +184,7 @@ export function TaskBoardCard({ task, overlay }: { task: TaskListItem; overlay?:
         isTempId(task.id) && "opacity-60",
       )}
     >
+      {task.cover_path && <CardCover path={task.cover_path} title={task.title} />}
       <div className="flex items-center justify-between gap-2">
         <TaskRef task={task} />
         <span className="flex items-center gap-1">
@@ -196,6 +201,7 @@ export function TaskBoardCard({ task, overlay }: { task: TaskListItem; overlay?:
         <TaskMeta task={task} />
       </div>
       {menu}
+      {hover.preview}
     </article>
   );
 }

@@ -3,7 +3,7 @@
 import { DateField } from "@/components/forms/date-field";
 import { Archive, ArchiveRestore, Check, Copy, X } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { t } from "@/lib/strings-pt";
 import type { TaskDetail } from "@/lib/tasks/queries";
 import { cn } from "@/lib/utils";
@@ -177,6 +177,10 @@ function TaskForm({ task, onClose }: { task: TaskDetail; onClose: () => void }) 
   const assigned = new Set(task.task_assignees.map((row) => row.user_id));
   const attached = new Set(task.task_labels.map((row) => row.label_id));
   const assignable = people.filter((person) => person.hasAccess || assigned.has(person.userId));
+  const mentionPeople = useMemo(
+    () => people.filter((person) => person.hasAccess).map((person) => ({ userId: person.userId, name: person.name })),
+    [people],
+  );
   const subtasks = tasks.filter((other) => other.parent_id === task.id);
   const doneCount = subtasks.filter((other) => other.completed_at).length;
   const parent = task.parent_id ? tasks.find((other) => other.id === task.parent_id) : undefined;
@@ -319,6 +323,7 @@ function TaskForm({ task, onClose }: { task: TaskDetail; onClose: () => void }) 
             if (value !== task.description_md) actions.update(task.id, { descriptionMd: value });
           }}
           onUploadImage={editable ? historyActions.uploadImage : undefined}
+          mentionPeople={mentionPeople}
         />
       </div>
 

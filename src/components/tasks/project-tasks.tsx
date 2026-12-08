@@ -19,6 +19,7 @@ import { BoardSkeleton, BoardToolbar } from "./board-toolbar";
 import { FilterBar } from "./filter-bar";
 import { ProjectContextProvider, type ProjectContextValue } from "./project-context";
 import { TaskGroups } from "./task-groups";
+import { TaskCalendar } from "./task-calendar";
 import { TaskPanel } from "./task-panel";
 import {
   useProjectData,
@@ -231,14 +232,18 @@ export function ProjectTasks({
 
       {value && model && (
         <ProjectContextProvider value={value}>
-          <TaskGroups
-            layout={query.display.layout}
-            model={model}
-            orderBy={query.display.orderBy}
-            groupBy={query.display.groupBy}
-            composerKey={composerKey}
-            setComposerKey={setComposerKey}
-          />
+          {query.display.layout === "calendar" ? (
+            <TaskCalendar tasks={visibleTasks} />
+          ) : (
+            <TaskGroups
+              layout={query.display.layout}
+              model={model}
+              orderBy={query.display.orderBy}
+              groupBy={query.display.groupBy}
+              composerKey={composerKey}
+              setComposerKey={setComposerKey}
+            />
+          )}
           {seq && <TaskPanel key={seq} seq={seq} onClose={closeTask} />}
         </ProjectContextProvider>
       )}

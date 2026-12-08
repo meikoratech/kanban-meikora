@@ -22,6 +22,8 @@ import { useEffect, useRef, useState } from "react";
 import { AttachmentImage } from "@/lib/editor/attachment-image";
 import { editorExtensions } from "@/lib/editor/extensions";
 import { IMAGE_TYPES, MAX_IMAGE_BYTES, attachmentMarkdown, imageFiles } from "@/lib/editor/image-files";
+import { mentionQuery, type MentionPerson } from "@/lib/comments/mentions";
+import { normalizeText } from "@/lib/tasks/search";
 import { t } from "@/lib/strings-pt";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +34,8 @@ const AUTOSAVE_MS = 800;
 const extensions = editorExtensions.map((extension) => (extension.name === "image" ? AttachmentImage : extension));
 
 export type ImageUploader = (file: File) => Promise<string | null>;
+
+type MentionState = { from: number; to: number; query: string; top: number; left: number };
 
 
 /**
@@ -147,6 +151,7 @@ export function DescriptionEditor({
   label,
   onSave,
   onUploadImage,
+  mentionPeople,
 }: {
   value: string;
   editable: boolean;
@@ -154,6 +159,8 @@ export function DescriptionEditor({
   onSave: (markdown: string) => void;
   /** Envia a imagem como anexo da task e devolve o caminho no Storage. */
   onUploadImage?: ImageUploader;
+  /** Quem pode ser citado com @ (quem tem acesso ao projeto). */
+  mentionPeople?: MentionPerson[];
 }) {
   const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
   const picker = useRef<HTMLInputElement>(null);
@@ -165,10 +172,58 @@ export function DescriptionEditor({
   const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
   // As callbacks do Tiptap ficam presas na criacao: o editor vem sempre daqui.
   const editorRef = useRef<Editor | null>(null);
+  const [mention, setMention] = useState<MentionState | null>(null);
+  const mentionRef = useRef<{ state: MentionState | null; matches: MentionPerson[]; highlight: number }>({
+    state: null,
+    matches: [],
+    highlight: 0,
+  });
+  const [highlight, setHighlight] = useState(0);
+  const peopleRef = useRef(mentionPeople);
+  const mentionMatches = mention
+    ? (mentionPeople ?? []).filter((person) => normalizeText(person.name).includes(normalizeText(mention.query))).slice(0, 6)
+    : [];
+  useEffect(() => {
+    mentionRef.current = { state: mention, matches: mentionMatches, highlight };
+  });
+
+  /** "@ana" logo antes do cursor, no mesmo paragrafo, abre a lista de pessoas. */
+  function checkMention(current: Editor) {
+    if (!peopleRef.current?.length || !current.isEditable) return setMention(null);
+    const { $from, empty } = current.state.selection;
+    if (!empty || $from.parent.type.spec.code) return setMention(null);
+    const before = $from.parent.textBetween(0, $from.parentOffset, undefined, "\ufffc");
+    const found = mentionQuery(before, before.length);
+    if (!found) return setMention(null);
+    const from = $from.pos - (before.length - found.start);
+    const coords = current.view.coordsAtPos(from);
+    setMention((old) => {
+      if (old?.from !== from || old.query !== found.query) setHighlight(0);
+      return { from, to: $from.pos, query: found.query, top: coords.bottom + 4, left: coords.left };
+    });
+  }
+
+  function chooseMention(person: MentionPerson) {
+    const current = editorRef.current;
+    const state = mentionRef.current.state;
+    if (!current || !state) return;
+    current
+      .chain()
+      .focus()
+      .deleteRange({ from: state.from, to: state.to })
+      .insertContent([
+        { type: "text", text: `@${person.name.replace(/[[\]]/g, "")}`, marks: [{ type: "link", attrs: { href: `mention:${person.userId}` } }] },
+        { type: "text", text: " " },
+      ])
+      .unsetMark("link")
+      .run();
+    setMention(null);
+  }
 
   useEffect(() => {
     saveRef.current = onSave;
     uploadRef.current = onUploadImage;
+    peopleRef.current = mentionPeople;
   });
 
   /** Envia cada imagem e a coloca onde estava o cursor (ou onde foi solta). */
@@ -209,6 +264,25 @@ export function DescriptionEditor({
         role: "textbox",
         class: "rich-text min-h-32 px-3 py-2 text-sm focus:outline-none",
       },
+      handleKeyDown: (_view, event) => {
+        const { state, matches, highlight: index } = mentionRef.current;
+        if (!state || matches.length === 0) return false;
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          const step = event.key === "ArrowDown" ? 1 : -1;
+          setHighlight((index + step + matches.length) % matches.length);
+          return true;
+        }
+        if (event.key === "Enter" || event.key === "Tab") {
+          chooseMention(matches[index] ?? matches[0]);
+          return true;
+        }
+        if (event.key === "Escape") {
+          event.stopPropagation();
+          setMention(null);
+          return true;
+        }
+        return false;
+      },
       handlePaste: (_view, event) => {
         const files = imageFiles(event.clipboardData?.files);
         if (!uploadRef.current || files.length === 0) return false;
@@ -228,12 +302,17 @@ export function DescriptionEditor({
     onCreate: ({ editor: created }) => {
       editorRef.current = created;
     },
-    onUpdate: () => {
+    onSelectionUpdate: ({ editor: current }) => checkMention(current),
+    onUpdate: ({ editor: current }) => {
+      checkMention(current);
       setStatus("saving");
       if (pending.current) clearTimeout(pending.current);
       pending.current = setTimeout(flush, AUTOSAVE_MS);
     },
-    onBlur: () => flush(),
+    onBlur: () => {
+      setMention(null);
+      flush();
+    },
   });
 
   function flush() {
@@ -292,6 +371,29 @@ export function DescriptionEditor({
         />
       )}
       <EditorContent editor={editor} />
+      {mention && mentionMatches.length > 0 && (
+        <ul
+          role="listbox"
+          aria-label={strings.mentionList}
+          style={{ top: mention.top, left: mention.left }}
+          className="fixed z-50 w-64 overflow-hidden rounded-md border bg-popover text-sm text-popover-foreground shadow-md"
+        >
+          {mentionMatches.map((person, index) => (
+            <li
+              key={person.userId}
+              role="option"
+              aria-selected={index === highlight}
+              onMouseDown={(event) => {
+                event.preventDefault();
+                chooseMention(person);
+              }}
+              className={cn("cursor-pointer truncate px-2 py-1.5", index === highlight && "bg-accent")}
+            >
+              @{person.name}
+            </li>
+          ))}
+        </ul>
+      )}
       {editable && (
         <p aria-live="polite" className="flex h-5 items-center gap-2 px-3 pb-1 text-[11px] text-muted-foreground">
           {imageError ? (

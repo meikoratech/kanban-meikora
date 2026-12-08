@@ -19,6 +19,7 @@ const taskPayload = taskSnapshot.extend({
   new_state: z.string().nullish(),
   stage: z.enum(["started", "completed", "reopened"]).nullish(),
   days_late: z.number().int().nullish(),
+  in_description: z.boolean().nullish(),
 });
 
 const digestPayload = z.object({
@@ -100,7 +101,7 @@ async function renderTask(template: Exclude<EmailTemplate, "daily_digest">, payl
     { label: tx.campos.prazo, value: task.due_date ? formatDate(task.due_date) : tx.semPrazo },
   ];
   const isComment = template === "task_commented" || template === "task_mentioned";
-  const excerptLabel = isComment ? tx.trecho.comentario : tx.trecho.descricao;
+  const excerptLabel = isComment && !task.in_description ? tx.trecho.comentario : tx.trecho.descricao;
   const excerpt = task.excerpt?.trim() || null;
   const url = taskUrl(appUrl, task);
   const preferencesUrl = `${appUrl}/settings/notifications`;

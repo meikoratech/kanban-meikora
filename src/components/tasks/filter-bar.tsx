@@ -1,7 +1,7 @@
 "use client";
 
 import { DateField } from "@/components/forms/date-field";
-import { Columns3, Link2, List, Search, SlidersHorizontal, X } from "lucide-react";
+import { CalendarDays, Columns3, Link2, List, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { t } from "@/lib/strings-pt";
 import {
@@ -105,6 +105,7 @@ export function FilterBar({
           [
             { id: "board", label: t.tasks.views.board, icon: Columns3 },
             { id: "list", label: t.tasks.views.list, icon: List },
+            { id: "calendar", label: t.tasks.views.calendar, icon: CalendarDays },
           ] as const
         ).map(({ id, label, icon: Icon }) => (
           <button
