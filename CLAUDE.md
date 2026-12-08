@@ -34,6 +34,7 @@ O app está pronto e em produção. O trabalho agora é de melhorias, UX e UI. R
 ## Detalhe da task
 
 - Menção é o link Markdown `[@Nome](mention:<uuid>)` (`src/lib/comments/mentions.ts`). O trigger `notify_comment` lê esse formato: não mude um sem o outro.
+- Menção na descrição usa o mesmo link e o trigger `notify_description_mention` (0015): avisa só quem entrou na menção, com `payload.in_description`. O e-mail dessa menção tem chave própria em `notification_email`.
 - Notificações nascem só por trigger (menção, atribuição, comentário para os responsáveis, mudança de estado para os responsáveis e quem criou a task). Ninguém é avisado da própria ação, e só recebe quem tem acesso ao projeto.
 - O canal (`source`) de comentário e atividade vem do banco, pelo claim `client_id`. Comentários anteriores à fase 5 ficam com `source` nulo.
 - Anexo fica em `attachments/<task_id>/<uuid>`. A policy do bucket segue o acesso à task da pasta. O servidor só assina o envio, o navegador envia direto ao Storage, e a linha em `task_attachments` só entra se o arquivo já existe na pasta da task.
@@ -44,6 +45,8 @@ O app está pronto e em produção. O trabalho agora é de melhorias, UX e UI. R
 - A URL é a fonte da verdade (`src/lib/tasks/filters.ts`), e `saved_views` grava o mesmo formato. "Eu" vira o id da pessoa, para o link abrir igual para quem recebe.
 - O card no board é `raia:task`, a célula é `raia:coluna`: com dois responsáveis, a mesma task aparece em duas raias, e o dnd-kit exige id único.
 - A contagem da Equipe (`src/lib/tasks/team.ts`) precisa bater com o board: sub-tasks contam, arquivadas e projetos arquivados não.
+- A visão Calendário (`?view=calendar`, `src/components/tasks/task-calendar.tsx`) usa os mesmos filtros. Arrastar um card para outro dia só muda o prazo (`actions.update`).
+- A capa do card é a coluna gerada `tasks.cover_path` (primeira imagem `attachment:` da descrição, 0015). O board nunca lê `description_md`; a prévia ao passar o mouse busca descrição e último comentário sob demanda (`getTaskPreview`).
 
 ## E-mails
 
