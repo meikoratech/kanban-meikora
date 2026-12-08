@@ -1,11 +1,12 @@
 "use client";
 
-import { Archive, Check, ExternalLink, Link2, Pencil, UserMinus, UserPlus } from "lucide-react";
+import { Archive, Check, Copy, ExternalLink, Link2, Pencil, UserMinus, UserPlus } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PRIORITIES, type Priority } from "@/lib/tasks/filters";
 import type { TaskListItem } from "@/lib/tasks/queries";
 import { t } from "@/lib/strings-pt";
+import { createClient } from "@/lib/supabase/browser";
 import { cn } from "@/lib/utils";
 import { useProject } from "./project-context";
 import { PriorityIcon } from "./task-badges";
@@ -79,6 +80,26 @@ export function TaskCardMenu({
     }
   }
 
+  /** Copia titulo, descricao, prioridade, prazo, responsaveis e labels para o fim da mesma coluna. */
+  async function duplicate() {
+    const { data, error } = await createClient().from("tasks").select("description_md").eq("id", task.id).maybeSingle();
+    if (error || !data) {
+      notify({ text: strings.duplicateFailed });
+      return;
+    }
+    actions.create({
+      title: strings.copyTitle(task.title).slice(0, 300),
+      stateId: task.state_id,
+      parentId: task.parent_id ?? undefined,
+      priority: task.priority,
+      dueDate: task.due_date ?? undefined,
+      assigneeIds: task.task_assignees.map((row) => row.user_id),
+      labelIds: task.task_labels.map((row) => row.label_id),
+      ...(data.description_md && { descriptionMd: data.description_md }),
+    });
+    notify({ text: strings.duplicated(ref) });
+  }
+
   const run = (action: () => void) => () => {
     action();
     onClose();
@@ -106,6 +127,12 @@ export function TaskCardMenu({
         <button role="menuitem" className={item} onClick={run(onRename)}>
           <Pencil className="size-4 text-muted-foreground" aria-hidden />
           {strings.rename}
+        </button>
+      )}
+      {canWrite && (
+        <button role="menuitem" className={item} onClick={run(() => void duplicate())}>
+          <Copy className="size-4 text-muted-foreground" aria-hidden />
+          {strings.duplicate}
         </button>
       )}
 

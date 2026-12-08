@@ -271,6 +271,9 @@ export function TaskGroups({
           className={cn(
             "flex min-h-0 flex-1 p-3",
             layout === "board" ? "gap-3 overflow-x-auto" : "flex-col gap-3 overflow-y-auto",
+            // No celular, uma coluna por vez, deslizando. Durante o arrasto o encaixe sai,
+            // para a rolagem automatica do dnd-kit andar livre.
+            layout === "board" && activeId === null && "max-md:snap-x max-md:snap-mandatory max-md:scroll-px-[7.5vw] max-md:px-[7.5vw]",
           )}
         >
           {model.lanes.flatMap((lane) =>
@@ -354,7 +357,7 @@ function Group({
         ref={setNodeRef}
         data-drop-id={`${COLUMN_PREFIX}${key}`}
         aria-label={title}
-        className={cn("flex w-11 shrink-0 flex-col rounded-lg bg-muted/50 transition-colors", isOver && "drop-target")}
+        className={cn("flex w-11 shrink-0 flex-col rounded-lg bg-muted/50 transition-colors max-md:snap-start", isOver && "drop-target")}
         style={tint}
       >
         <button
@@ -379,7 +382,7 @@ function Group({
       aria-label={title}
       className={cn(
         "flex min-h-0 flex-col rounded-lg bg-muted/50 transition-colors",
-        isBoard ? "w-72 shrink-0" : "w-full shrink-0",
+        isBoard ? "w-72 shrink-0 max-md:w-[85vw] max-md:snap-center" : "w-full shrink-0",
         isOver && "drop-target",
       )}
       style={isBoard ? tint : undefined}

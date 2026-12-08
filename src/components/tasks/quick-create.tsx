@@ -1,6 +1,6 @@
 "use client";
 
-import { AlignLeft, User } from "lucide-react";
+import { AlignLeft, LayoutTemplate, User } from "lucide-react";
 import { useRef, useState } from "react";
 import { t } from "@/lib/strings-pt";
 import { PRIORITIES, type Priority } from "@/lib/tasks/filters";
@@ -25,14 +25,30 @@ export function QuickCreate({ stateId, parentId, preset, placeholder, onClose }:
   placeholder?: string;
   onClose?: () => void;
 }) {
-  const { actions, isVisible, notify, people, currentUserId } = useProject();
+  const { actions, isVisible, notify, people, currentUserId, labels } = useProject();
   const detailed = !parentId;
   const initialPriority: Priority = preset?.priority ?? "none";
   const initialAssignee = preset?.assigneeId ?? "";
   const [priority, setPriority] = useState<Priority>(initialPriority);
   const [assignee, setAssignee] = useState(initialAssignee);
   const [describing, setDescribing] = useState(false);
+  const [templateId, setTemplateId] = useState("");
   const title = useRef<HTMLInputElement>(null);
+  const template = t.tasks.templates.find((item) => item.id === templateId);
+  const templateLabel = template
+    ? labels.find((label) => label.name.trim().toLowerCase() === template.label.toLowerCase())
+    : undefined;
+
+  function applyTemplate(id: string) {
+    const next = t.tasks.templates.find((item) => item.id === id);
+    setTemplateId(id);
+    if (!next) return;
+    setPriority(next.priority);
+    setDescribing(true);
+    const input = title.current;
+    if (input && !input.value.trim() && next.titlePrefix) input.value = next.titlePrefix;
+    input?.focus();
+  }
 
   const candidates = people
     .filter((person) => person.hasAccess)
@@ -63,6 +79,7 @@ export function QuickCreate({ stateId, parentId, preset, placeholder, onClose }:
             assigneeId: undefined,
             priority,
             assigneeIds: assignee ? [assignee] : [],
+            ...(templateLabel && { labelIds: [templateLabel.id] }),
             ...(descriptionMd && { descriptionMd }),
           }),
         });
@@ -71,6 +88,7 @@ export function QuickCreate({ stateId, parentId, preset, placeholder, onClose }:
         setPriority(initialPriority);
         setAssignee(initialAssignee);
         setDescribing(false);
+        setTemplateId("");
         title.current?.focus();
       }}
       onKeyDown={(event) => {
@@ -139,11 +157,30 @@ export function QuickCreate({ stateId, parentId, preset, placeholder, onClose }:
             </label>
           </div>
 
+          <label className="flex min-w-0 items-center gap-1" title={strings.template}>
+            <LayoutTemplate className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+            <select
+              aria-label={strings.template}
+              value={templateId}
+              onChange={(event) => applyTemplate(event.target.value)}
+              className={select}
+            >
+              <option value="">{strings.blank}</option>
+              {t.tasks.templates.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+
           {describing ? (
             <textarea
+              key={templateId}
+              defaultValue={template?.description}
               name="description"
-              autoFocus
-              rows={3}
+              autoFocus={!template}
+              rows={template ? 8 : 3}
               maxLength={100_000}
               aria-label={strings.description}
               placeholder={strings.descriptionPlaceholder}

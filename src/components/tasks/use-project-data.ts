@@ -295,6 +295,7 @@ export function useTaskActions(project: ProjectRef, onError: (code: ServiceError
       assigneeIds?: string[];
       priority?: Priority;
       labelId?: string;
+      labelIds?: string[];
       dueDate?: string;
       descriptionMd?: string;
     }): TaskListItem => {
@@ -316,10 +317,13 @@ export function useTaskActions(project: ProjectRef, onError: (code: ServiceError
         archived_at: null,
         created_at: now,
         updated_at: now,
+        cover_path: null,
         task_assignees: [...new Set([...(input.assigneeIds ?? []), ...(input.assigneeId ? [input.assigneeId] : [])])].map(
           (userId) => ({ user_id: userId }),
         ),
-        task_labels: input.labelId ? [{ label_id: input.labelId }] : [],
+        task_labels: [...new Set([...(input.labelIds ?? []), ...(input.labelId ? [input.labelId] : [])])].map((labelId) => ({
+          label_id: labelId,
+        })),
       };
       patchList((tasks) => [...tasks, created]);
       mutate(async () => {

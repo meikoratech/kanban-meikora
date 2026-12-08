@@ -17,7 +17,7 @@ export const STATE_GROUPS = ["backlog", "unstarted", "started", "completed", "ca
 export const DUE_FILTERS = ["overdue", "today", "week", "none"] as const;
 export const GROUP_BY = ["state", "assignee", "priority", "label", "due", "none"] as const;
 export const ORDER_BY = ["manual", "due", "priority", "created", "updated"] as const;
-export const LAYOUTS = ["board", "list"] as const;
+export const LAYOUTS = ["board", "list", "calendar"] as const;
 
 export type Priority = (typeof PRIORITIES)[number];
 export type StateGroup = (typeof STATE_GROUPS)[number];
